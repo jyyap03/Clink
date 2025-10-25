@@ -1,0 +1,68 @@
+<template>
+    <!-- bg -->
+    <div class="flex justify-center items-center min-h-screen bg-blue-200">
+        <!-- card -->
+        <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[70vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
+            <!-- create an account text -->
+            <h1 class="font-bold text-3xl text-gray-800 text-center">
+                    Create an account
+            </h1>
+            <!-- inputs -->
+            <div class="flex flex-col gap-2.5 items-center">
+                <div class="flex flex-col gap-1">
+                    <label class="font-medium text-gray-700 text-sm">Name</label>
+                    <input
+                        type="text" 
+                        name="" id="" 
+                        placeholder="Enter your full name"
+                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
+                    />
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-medium text-gray-700 text-sm">Email</label>
+                    <input 
+                        type="text" 
+                        name="" id="" 
+                        placeholder="Enter your email address" 
+                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
+                    />
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-medium text-gray-700 text-sm">Password</label>
+                    <input 
+                        type="text" 
+                        name="" id="" 
+                        placeholder="Enter your password" 
+                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
+                    />
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-medium text-gray-700 text-sm">Confirm Password</label>
+                    <input 
+                        type="text" 
+                        name="" id="" 
+                        placeholder="Confirm your password" 
+                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
+                    />
+                </div>
+                <button 
+                    class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-9 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 hover:scale-[1.02] transition-all"
+                    style="margin-top: 0.7rem !important;"
+                >
+                    Register
+                </button>
+            </div>        
+        </div>
+    </div>
+</template>
+
+<script setup>
+
+defineOptions({
+    
+})
+</script>
+
+<style lang="scss" scoped>
+
+</style>
