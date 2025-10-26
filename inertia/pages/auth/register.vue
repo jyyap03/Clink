@@ -8,55 +8,71 @@
                     Create an account
             </h1>
             <!-- inputs -->
-            <div class="flex flex-col gap-2.5 items-center">
-                <div class="flex flex-col gap-1">
-                    <label class="font-medium text-gray-700 text-sm">Name</label>
-                    <input
-                        type="text" 
-                        name="" id="" 
-                        placeholder="Enter your full name"
-                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
-                    />
+            <form action="/register" method="POST">
+                <input type="hidden" name="_csrf" :value="csrfToken" />
+                <div class="flex flex-col gap-2.5 items-center">
+                    <div class="flex flex-col gap-1">
+                        <label class="font-medium text-gray-700 text-sm">Name</label>
+                        <input
+                            type="text" 
+                            name="full_name" id="" 
+                            placeholder="Enter your full name"
+                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            style="padding: 0.8rem !important;"
+                        />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="font-medium text-gray-700 text-sm">Email</label>
+                        <input 
+                            type="text" 
+                            name="email" id="" 
+                            placeholder="Enter your email address" 
+                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            style="padding: 0.8rem !important;"
+                        />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="font-medium text-gray-700 text-sm">Password</label>
+                        <input 
+                            type="password" 
+                            name="password" id="" 
+                            placeholder="Enter your password" 
+                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            style="padding: 0.8rem !important;"
+                        />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="font-medium text-gray-700 text-sm">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            name="confirm_password" id="" 
+                            placeholder="Confirm your password" 
+                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            style="padding: 0.8rem !important;"
+                        />
+                    </div>
+                    <button 
+                        type="submit"
+                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 bg-blue-600 text-white font-semibold rounded-4xl hover:bg-blue-700 hover:scale-[1.03] transition-all duration-150 active:scale-95"
+                        style="margin-top: 0.7rem !important;"
+                    >
+                        Register
+                    </button>
                 </div>
-                <div class="flex flex-col gap-1">
-                    <label class="font-medium text-gray-700 text-sm">Email</label>
-                    <input 
-                        type="text" 
-                        name="" id="" 
-                        placeholder="Enter your email address" 
-                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
-                    />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label class="font-medium text-gray-700 text-sm">Password</label>
-                    <input 
-                        type="text" 
-                        name="" id="" 
-                        placeholder="Enter your password" 
-                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
-                    />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label class="font-medium text-gray-700 text-sm">Confirm Password</label>
-                    <input 
-                        type="text" 
-                        name="" id="" 
-                        placeholder="Confirm your password" 
-                        class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:p-3"
-                    />
-                </div>
-                <button 
-                    class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-9 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 hover:scale-[1.02] transition-all"
-                    style="margin-top: 0.7rem !important;"
-                >
-                    Register
-                </button>
-            </div>        
+            </form>
         </div>
     </div>
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
+
+const csrfToken = ref('')
+
+onMounted(() => {
+  const meta = document.querySelector('meta[name="csrf-token"]')
+  csrfToken.value = meta?.getAttribute('content') || ''
+})
 
 defineOptions({
     
