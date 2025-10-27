@@ -41,12 +41,17 @@
                     </button>
                 </div>
             </form>
+            <div class="flex gap-2 justify-center">
+                New to Clink?
+                <Link href="/register" class="underline text-blue-600">Sign Up</Link>
+            </div>
         </div>
     </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { Link } from '@inertiajs/vue3'
 
 const csrfToken = ref('')
 

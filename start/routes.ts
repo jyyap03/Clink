@@ -18,6 +18,6 @@ router.group(() => {
     router.post('/register', [AuthController, 'register'])
     router.get('/login', [AuthController, 'showLogin'])
     router.post('/login', [AuthController, 'login'])
-}).middleware(middleware.guest())
-
+})
+// .middleware(middleware.guest())
 

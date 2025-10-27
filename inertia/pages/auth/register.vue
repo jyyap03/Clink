@@ -2,10 +2,10 @@
     <!-- bg -->
     <div class="flex justify-center items-center min-h-screen bg-blue-200">
         <!-- card -->
-        <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[70vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
+        <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[80vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
             <!-- create an account text -->
             <h1 class="font-bold text-3xl text-gray-800 text-center">
-                    Create an account
+                    Create a <span class="font-extrabold text-blue-500">Clink</span> account
             </h1>
             <!-- inputs -->
             <form action="/register" method="POST">
@@ -60,12 +60,17 @@
                     </button>
                 </div>
             </form>
+            <div class="flex gap-2 justify-center">
+                Already have an account?
+                <Link href="/login" class="underline text-blue-600">Log in</Link>
+            </div>
         </div>
     </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { Link } from '@inertiajs/vue3'
 
 const csrfToken = ref('')
 
