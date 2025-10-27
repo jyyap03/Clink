@@ -1,31 +1,33 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import hash from '@adonisjs/core/services/hash'
 import User from '#models/user'
+import { registerValidator } from '#validators/register'
 
 export default class AuthController {
-    async showRegister({ inertia } : HttpContext){
+    public async showRegister({ inertia } : HttpContext){
         return inertia.render('auth/register')
     }
 
-    async register({ request, response } : HttpContext){
-        const full_name = request.input('full_name')
-        const email = request.input('email')
-        const password = request.input('password')
+    public async register({ request, response, inertia } : HttpContext){
+        const data = await request.validateUsing(registerValidator)
+        const existing = await User.findBy('email', data.email)
 
-        await User.create({
-            fullName: full_name,
-            email: email,
-            password: password,
-        })
+        if(existing){
+    return inertia.render('auth/register', {
+        errors: { email: 'Email already registered' }
+    })
+}
 
-        return response.redirect('/')
+        
+        await User.create(data)
+        return response.redirect('/login')
     }
 
-    async showLogin({ inertia } : HttpContext){
+    public async showLogin({ inertia } : HttpContext){
         return inertia.render('auth/login')
     }
 
-    async login({ request, response, auth } : HttpContext){
+    public async login({ request, response, auth } : HttpContext){
         const email = request.input('email')
         const password = request.input('password')
         console.log('pw:', password)
