@@ -20,7 +20,7 @@
                             class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
-                        <p v-if="form.errors.full_name" class="text-red-500 text-sm">{{ form.errors.full_name }}</p>
+                        <p v-if="form.errors.full_name" class="text-red-500 text-xs">{{ form.errors.full_name }}</p>
                     </div>
                     <div class="flex flex-col gap-1">
                         <label class="font-medium text-gray-700 text-sm">Email</label>
@@ -31,7 +31,7 @@
                             class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
-                        <p v-if="form.errors.email" class="text-red-500 text-sm">{{ form.errors.email }}</p>
+                        <p v-if="form.errors.email" class="text-red-500 text-xs">{{ form.errors.email }}</p>
                     </div>
                     <div class="flex flex-col gap-1">
                         <label class="font-medium text-gray-700 text-sm">Password</label>
@@ -42,7 +42,7 @@
                             class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
-                        <p v-if="form.errors.password" class="text-red-500 text-sm">{{ form.errors.password }}</p>
+                        <p v-if="form.errors.password" class="text-red-500 text-xs">{{ form.errors.password }}</p>
                     </div>
                     <div class="flex flex-col gap-1">
                         <label class="font-medium text-gray-700 text-sm">Confirm Password</label>
@@ -53,7 +53,6 @@
                             class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
-                        <p v-if="form.errors.password_confirmation" class="text-red-500 text-sm">{{ form.errors.password_confirmation }}</p>
                     </div>
                     <button 
                         type="submit"
@@ -75,7 +74,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
-import { registerValidator } from '#validators/register'
+import { registerValidator } from '#validators/user'
 
 const csrfToken = ref('')
 

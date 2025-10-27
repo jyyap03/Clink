@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import hash from '@adonisjs/core/services/hash'
 import User from '#models/user'
-import { registerValidator } from '#validators/register'
+import { registerValidator, loginValidator } from '#validators/user'
 
 export default class AuthController {
     public async showRegister({ inertia } : HttpContext){
@@ -13,12 +13,11 @@ export default class AuthController {
         const existing = await User.findBy('email', data.email)
 
         if(existing){
-    return inertia.render('auth/register', {
-        errors: { email: 'Email already registered' }
-    })
-}
+            return inertia.render('auth/register', {
+                errors: { email: 'Email already registered' }
+            })
+        }
 
-        
         await User.create(data)
         return response.redirect('/login')
     }
@@ -27,24 +26,26 @@ export default class AuthController {
         return inertia.render('auth/login')
     }
 
-    public async login({ request, response, auth } : HttpContext){
-        const email = request.input('email')
-        const password = request.input('password')
-        console.log('pw:', password)
+    public async login({ request, response, auth, inertia } : HttpContext){
+        const data = await request.validateUsing(loginValidator)
 
-        const user = await User.findByOrFail('email', email)
+        const user = await User.findBy('email', data.email)
 
         if(!user){
-            return response.redirect().back()
+            return inertia.render('auth/login', {
+                errors: { email: 'Email has not been registered' }
+            })
         }
 
-        const password_valid = await hash.verify(user.password, password)
+        const password_valid = await hash.verify(user.password, data.password)
 
         console.log('User:', user)
         console.log('Password valid:', password_valid)
 
         if(!password_valid){
-            return response.redirect().back()
+            return inertia.render('auth/login', {
+                errors: { password: 'Invalid password' }
+            })
         }
 
         await auth.use('web').login(user)
