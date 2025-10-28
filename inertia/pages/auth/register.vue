@@ -65,7 +65,7 @@
             </form>
             <div class="flex gap-2 justify-center">
                 Already have an account?
-                <Link href="/login" class="underline text-blue-600">Log in</Link>
+                <Link href="/login" class="text-blue-600 hover:underline underline-offset-2 transition-colors duration-150">Log in</Link>
             </div>
         </div>
     </div>

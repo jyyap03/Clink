@@ -44,7 +44,7 @@
             </form>
             <div class="flex gap-2 justify-center">
                 New to Clink?
-                <Link href="/register" class="underline text-blue-600">Sign Up</Link>
+                <Link href="/register" class="text-blue-600 hover:underline underline-offset-2 transition-colors duration-150">Sign Up</Link>
             </div>
         </div>
     </div>
