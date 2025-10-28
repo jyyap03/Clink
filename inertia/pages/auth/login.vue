@@ -1,11 +1,11 @@
 <template>
     <!-- bg -->
-    <div class="flex justify-center items-center min-h-screen bg-blue-200">
+    <div class="flex justify-center items-center min-h-screen bg-linear-to-t from-gray-300 to-blue-300">
         <!-- card -->
         <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[70vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
             <!-- login text -->
             <h1 class="font-bold text-3xl text-gray-800 text-center">
-                    Login
+                    Log in to <span class="font-extrabold text-blue-500">Clink</span>
             </h1>
             <!-- inputs -->
             <form @submit.prevent="submit">
@@ -38,7 +38,7 @@
                         class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 bg-blue-600 text-white font-semibold rounded-4xl hover:bg-blue-700 hover:scale-[1.03] transition-all duration-150 active:scale-95"
                         style="margin-top: 0.7rem !important;"
                     >
-                        Login
+                        Enter Clink
                     </button>
                 </div>
             </form>

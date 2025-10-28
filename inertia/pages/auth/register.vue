@@ -2,7 +2,7 @@
     <!-- bg -->
     <div class="flex justify-center items-center min-h-screen bg-linear-to-t from-gray-300 to-blue-300">
         <!-- card -->
-        <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[80vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
+        <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[85vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
             <!-- create an account text -->
             <h1 class="font-bold text-3xl text-gray-800 text-center">
                     Create a <span class="font-extrabold text-blue-500">Clink</span> account

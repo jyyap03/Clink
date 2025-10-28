@@ -33,18 +33,15 @@ export default class AuthController {
 
         if(!user){
             return inertia.render('auth/login', {
-                errors: { email: 'Email has not been registered' }
+                errors: { password: 'Invalid email or password' }
             })
         }
 
         const password_valid = await hash.verify(user.password, data.password)
 
-        console.log('User:', user)
-        console.log('Password valid:', password_valid)
-
         if(!password_valid){
             return inertia.render('auth/login', {
-                errors: { password: 'Invalid password' }
+                errors: { password: 'Invalid email or password' }
             })
         }
 
