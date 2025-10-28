@@ -11,46 +11,46 @@
             <form @submit.prevent="submit">
                 <input type="hidden" name="_csrf" :value="csrfToken" />
                 <div class="flex flex-col gap-2.5 items-center">
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1 w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw]">
                         <label class="font-medium text-gray-700 text-sm">Name</label>
                         <input
                             type="text" 
                             v-model="form.full_name"
                             placeholder="Enter your full name"
-                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            class="w-full h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
                         <p v-if="form.errors.full_name" class="text-red-500 text-xs">{{ form.errors.full_name }}</p>
                     </div>
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1 w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw]">
                         <label class="font-medium text-gray-700 text-sm">Email</label>
                         <input 
                             type="text" 
                             v-model="form.email"
                             placeholder="Enter your email address" 
-                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            class="w-full h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
                         <p v-if="form.errors.email" class="text-red-500 text-xs">{{ form.errors.email }}</p>
                     </div>
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1 w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw]">
                         <label class="font-medium text-gray-700 text-sm">Password</label>
                         <input 
                             type="password" 
                             v-model="form.password"
                             placeholder="Enter your password" 
-                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            class="w-full h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
                         <p v-if="form.errors.password" class="text-red-500 text-xs">{{ form.errors.password }}</p>
                     </div>
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1 w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw]">
                         <label class="font-medium text-gray-700 text-sm">Confirm Password</label>
                         <input 
                             type="password" 
                             v-model="form.password_confirmation"
                             placeholder="Confirm your password" 
-                            class="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[25vw] h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
+                            class="w-full h-10 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none hover:scale-[1.03] transition-all"
                             style="padding: 0.8rem !important;"
                         />
                     </div>
