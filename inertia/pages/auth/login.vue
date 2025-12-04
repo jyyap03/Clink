@@ -5,7 +5,7 @@
         <div class="flex flex-col w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[35vw] h-[70vh] rounded-2xl shadow-lg bg-gray-100 p-8 justify-center gap-5">
             <!-- login text -->
             <h1 class="font-bold text-3xl text-gray-800 text-center">
-                    Log in to <span class="font-extrabold text-blue-500">Clink</span>
+                Log in to <span class="font-extrabold text-blue-500">Clink</span>
             </h1>
             <!-- inputs -->
             <form @submit.prevent="submit">
@@ -53,7 +53,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
-import { loginValidator } from '#validators/user'
 
 const csrfToken = ref('')
 
@@ -62,7 +61,7 @@ const form = useForm({
   password: '',
 })
 
-function submit(){
+function submit() {
   form.post('/login')
 }
 

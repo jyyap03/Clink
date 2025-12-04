@@ -8,9 +8,11 @@
 */
 
 import router from '@adonisjs/core/services/router'
-import AuthController from '#controllers/auth_controller'
 import { middleware } from './kernel.js'
+import AuthController from '#controllers/auth_controller'
+import PostsController from '#controllers/posts_controller'
 
+// Auth
 router.group(() => {
     router.get('/register', [AuthController, 'showRegister'])
     router.post('/register', [AuthController, 'register'])
@@ -18,8 +20,19 @@ router.group(() => {
     router.post('/login', [AuthController, 'login'])
 }).middleware(middleware.guest())
 
+// Pages
 router.group(() => {
-    router.on('/').renderInertia('home')
+    router.get('/', async ({ inertia }) => {return inertia.render('home')})
+    router.get('/create-post', [PostsController, 'showCreatePost'])
     router.post('/logout', [AuthController, 'logout']).as('logout')
+    router.get('/connect', [PostsController, 'showConnect'])
 }).middleware(middleware.auth())
+
+// API
+router.group(() => {
+    router.post('/create-post', [PostsController, 'createPost'])
+    router.get('/get-all-post', [PostsController, 'showAllPost'])
+    router.post('/resonate', [PostsController, 'resonate'])
+    router.post('/create-connect', [PostsController, 'createConnect'])
+}).prefix('/api').middleware(middleware.auth())
 

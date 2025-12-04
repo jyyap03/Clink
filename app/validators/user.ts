@@ -11,6 +11,13 @@ export const registerValidator = vine.compile(
 export const loginValidator = vine.compile(
     vine.object({
         email: vine.string().email(),
-        password: vine.string().minLength(6)
+        password: vine.string().minLength(6),
+    })
+)
+
+export const postValidator = vine.compile(
+    vine.object({
+        title: vine.string().maxLength(100),
+        description: vine.string().maxLength(2000),
     })
 )

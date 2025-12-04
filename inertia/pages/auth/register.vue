@@ -74,7 +74,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
-import { registerValidator } from '#validators/user'
 
 const csrfToken = ref('')
 
