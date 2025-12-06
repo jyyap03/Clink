@@ -1,6 +1,6 @@
 import Post from '#models/post'
 import Resonate from '#models/resonate'
-import { postValidator } from '#validators/user'
+import { chainValidator, postValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class PostsController {
@@ -15,13 +15,24 @@ export default class PostsController {
       userId: auth.user!.id,
       title: res.title,
       description: res.description,
+      type: 'root',
     })
 
     return response.redirect('/')
   }
 
-  async showAllPost({}: HttpContext) {
-    return await Post.query().select('*').orderBy('created_at', 'desc')
+  async showAllPost({ auth }: HttpContext) {
+    const userId = auth.user!.id
+
+    const posts = await Post.query().select('*').where('type', 'root').orderBy('created_at', 'desc')
+    const resonates = await Resonate.query().where('user_id', userId)
+
+    const resonateSet = new Set(resonates.map(r => r.postId))
+
+    return posts.map(p => ({
+      ...p.serialize(),
+      isResonated: resonateSet.has(p.id)
+    }))
   }
 
   async resonate({ request, auth }: HttpContext) {
@@ -40,21 +51,45 @@ export default class PostsController {
       })
 
       await Post.query().where('id', res.postId).increment('resonate_count', 1)
+
+      return { isResonated: true }
+
     } else {
       await Post.query().where('id', res.postId).decrement('resonate_count', 1)
       await Resonate.query().where('user_id', userId).where('post_id', res.postId).delete()
+
+      return { isResonated: false }
     }
   }
 
-  // Connect feature starts here
-  async showConnect({ inertia } : HttpContext) {
-    return inertia.render('connect')
+  // Chain feature starts here
+  async showChain({ inertia, request } : HttpContext) {
+    const postId = Number(request.qs().postId)
+    const postTitle = request.qs().postTitle
+
+    return inertia.render('chain', { postId: postId, postTitle: postTitle })
   }
 
-  async createConnect({ request } : HttpContext) {
-    const res = await request.validateUsing(postValidator)
+  async createChain({ request, response, auth } : HttpContext) {
+    const res = await request.validateUsing(chainValidator)
 
     // get parent id (referred post)
+    const data = request.only(['rootPostId', 'rootPostTitle'])
+
+    console.log('id', data.rootPostId)
+    console.log('title', data.rootPostTitle)
+
+    const userId = auth.user!.id
+
     // set this post parent id & update db post
+    await Post.create({
+      userId: userId,
+      title: data.rootPostTitle,
+      description: res.description,
+      type: 'branch', 
+      parentId: data.rootPostId,
+    })
+
+    return response.redirect('/')
   }
 }

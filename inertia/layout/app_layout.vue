@@ -13,11 +13,11 @@
         </svg>
       </label>
 
-      <Button @click="goHome" class="hover:bg-gray-200 text-2xl">Clink</Button>
+      <button @click="goHome" class="hover:bg-gray-200 text-2xl">Clink</button>
 
-      <Button @click="goCreatePost" class="hover:bg-gray-200">Create Post</Button>
+      <button @click="goCreatePost" class="hover:bg-gray-200">Create Post</button>
 
-      <Button @click="logout" class="hover:bg-gray-200">Logout</Button>
+      <button @click="logout" class="hover:bg-gray-200">Logout</button>
     </header>
 
     <!-- Drawer BELOW the header -->

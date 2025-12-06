@@ -25,7 +25,7 @@ router.group(() => {
     router.get('/', async ({ inertia }) => {return inertia.render('home')})
     router.get('/create-post', [PostsController, 'showCreatePost'])
     router.post('/logout', [AuthController, 'logout']).as('logout')
-    router.get('/connect', [PostsController, 'showConnect'])
+    router.get('/chain', [PostsController, 'showChain'])
 }).middleware(middleware.auth())
 
 // API
@@ -33,6 +33,6 @@ router.group(() => {
     router.post('/create-post', [PostsController, 'createPost'])
     router.get('/get-all-post', [PostsController, 'showAllPost'])
     router.post('/resonate', [PostsController, 'resonate'])
-    router.post('/create-connect', [PostsController, 'createConnect'])
+    router.post('/create-chain', [PostsController, 'createChain'])
 }).prefix('/api').middleware(middleware.auth())
 

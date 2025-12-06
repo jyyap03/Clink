@@ -3,10 +3,10 @@
     <div class="flex-1 flex flex-col justify-center items-center w-full">
       <div class="w-full max-w-xl">
         <header class="">
-          <h1 class="text-xl font-semibold text-gray-900">Connect</h1>
+          <h1 class="text-xl font-semibold text-gray-900">Chain</h1>
         </header>
 
-        <form @submit.prevent="" class="flex flex-col gap-8">
+        <form @submit.prevent="createChain" class="flex flex-col gap-8">
           <div class="group">
             <div
               class="flex items-baseline border-b-2 border-gray-200 group-focus-within:border-black transition-colors duration-200 pb-2 gap-2"
@@ -21,6 +21,7 @@
                 placeholder="we could trade time like money?"
                 autofocus
               /> -->
+              <span class="text-2xl font-bold text-gray-900">{{ postTitle }}</span>
               <span class="text-2xl font-bold text-gray-400 mr-2 shrink-0 select-none"
                 >?</span
               >
@@ -46,7 +47,7 @@
               type="submit"
               class="w-[10vw] bg-black text-white font-medium rounded-md hover:bg-gray-800 hover:scale-103 active:scale-98 transition-all"
             >
-              Connect
+              Chain
             </button>
           </div>
         </form>
@@ -63,12 +64,22 @@ defineOptions({
     layout: App_layout
 })
 
-const form = useForm({
-    description: '',
+const props = defineProps({
+  postId: Number,
+  postTitle: String,
 })
 
-function createConnect() {
-    form.post('/api/create-connect')
+const form = useForm({
+  description: '',
+  rootPostId: null,
+  rootPostTitle: '',
+})
+
+function createChain() {
+  form.rootPostId = props.postId
+  form.rootPostTitle = props.postTitle
+
+  form.post('/api/create-chain')
 }
 </script>
 

@@ -21,3 +21,9 @@ export const postValidator = vine.compile(
         description: vine.string().maxLength(2000),
     })
 )
+
+export const chainValidator = vine.compile(
+    vine.object({
+        description: vine.string().maxLength(2000),
+    })
+)
