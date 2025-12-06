@@ -1,6 +1,6 @@
 <template>
   <div class="flex">
-    <aside class="w-[20vw] bg-slate-100">
+    <aside class="w-56 bg-slate-100 shrink-0">
       <div class="flex flex-col justify-between h-full">
         <div class="flex flex-col justify-start items-start">
           <div class="p-4">
@@ -19,7 +19,7 @@
                 @click="goHome"
                 class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
                 :class="page.url === '/' ? 'bg-indigo-100' : ''"
-                >
+              >
                 <span
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -44,7 +44,7 @@
                 @click="goCreatePost"
                 class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
                 :class="page.url === '/create-post' ? 'bg-indigo-100' : ''"
-                >
+              >
                 <span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -67,7 +67,7 @@
               <button
                 class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
                 :class="page.url === '/settings' ? 'bg-indigo-100' : ''"
-                >
+              >
                 <span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,7 @@
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="size-6"
+              class="size-6 shrink-0"
             >
               <path
                 fill-rule="evenodd"
@@ -104,15 +104,15 @@
               />
             </svg>
 
-            {{ userName }}
+            <span class="truncate">{{ userName }}</span>
           </button>
         </div>
       </div>
     </aside>
 
-    <div class="flex-1 flex flex-col min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div class="flex-1 flex flex-col min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
       <header
-        class="sticky top-0 z-50 flex items-center justify-between w-full h-16 bg-slate-100 px-[0.8rem]"
+        class="sticky top-0 z-50 flex items-center justify-between h-16 bg-slate-100 px-[0.8rem]"
       >
         <div v-if="page.url === '/'" class="flex gap-12 font-semibold m-3 mt-12">
           <div>Discover</div>
@@ -123,7 +123,7 @@
         <div class="flex items-center gap-2">
           <button
             @click="logout"
-            class="inline-flex items-center justify-center w-10 h-10 text-gray-500 rounded-full hover:bg-red-50 hover:text-red-500 hover:cursor-pointer transition-colors"
+            class="inline-flex items-center justify-center w-10 h-10 mr-2 text-gray-500 rounded-full hover:bg-red-50 hover:text-red-500 hover:cursor-pointer transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +143,7 @@
         </div>
       </header>
 
-      <main class="flex-1 p-6 overflow-y-auto bg-slate-100">
+      <main class="flex-1 p-6 overflow-y-auto bg-slate-100 overflow-x-hidden">
         <div class="mx-auto">
           <slot />
         </div>
@@ -193,13 +193,13 @@ function goCreatePost() {
   router.get('/create-post')
 }
 
-async function getUserName(){
+async function getUserName() {
   const res = await axios.get('/api/get-username')
   const fullName = res.data.fullName
   const capUserName = fullName
-  .split(' ')
-  .map(name => name.charAt(0).toUpperCase() + name.slice(1).toLowerCase())
-  .join(' ')
+    .split(' ')
+    .map((name) => name.charAt(0).toUpperCase() + name.slice(1).toLowerCase())
+    .join(' ')
   userName.value = capUserName
 }
 </script>

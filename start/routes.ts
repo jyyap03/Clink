@@ -36,5 +36,6 @@ router.group(() => {
     router.post('/resonate', [PostsController, 'resonate'])
     router.post('/create-chain', [PostsController, 'createChain'])
     router.get('/get-username', [ProfilesController, 'getUserName'])
+    router.post('/delete-post', [PostsController, 'deletePost'])
 }).prefix('/api').middleware(middleware.auth())
 

@@ -24,7 +24,7 @@ export default class PostsController {
   async showAllPost({ auth }: HttpContext) {
     const userId = auth.user!.id
 
-    const posts = await Post.query().select('*').where('type', 'root').orderBy('created_at', 'desc')
+    const posts = await Post.query().select('*').where('type', 'root').where('isDeleted', 0).orderBy('created_at', 'desc')
     const resonates = await Resonate.query().where('user_id', userId)
 
     const resonateSet = new Set(resonates.map(r => r.postId))
@@ -33,6 +33,20 @@ export default class PostsController {
       ...p.serialize(),
       isResonated: resonateSet.has(p.id)
     }))
+  }
+
+  async deletePost({ auth, request, response } : HttpContext) {
+    const userId = auth.user!.id
+
+    const res = request.only(['postId'])
+
+    const realUserId = await Post.query().where('id', res.postId).select('userId').first()
+
+    if(realUserId?.userId === userId) {
+      await Post.query().where('id', res.postId).update('isDeleted', 1)
+    }
+
+    return response.redirect().back()
   }
 
   async resonate({ request, auth }: HttpContext) {
