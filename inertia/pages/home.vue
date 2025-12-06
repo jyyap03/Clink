@@ -1,16 +1,17 @@
 <template>
   <!-- <header class="font-bold tracking-wide text-2xl">Dashboard</header> -->
 
-  <div style="padding: 0.5rem !important">
+  <div>
     <div v-if="posts.length > 0" class="flex flex-col gap-3">
       <div
         v-for="post in posts"
         :key="post.id"
-        class="bg-white border-2 border-gray-300 rounded-xl shadow-sm max-w-full mx-auto w-full flex flex-col gap-3"
-        style="padding: 1.3rem !important"
+        class="bg-slate-50 border-2 border-gray-300 rounded-xl shadow-sm p-4 max-w-full mx-auto w-full flex flex-col gap-3"
+        
       >
         <h3 class="font-bold text-xl text-gray-900 wrap-break-word leading-relaxed">
-          What if <span class="text-blue-600">{{ post.title }}</span
+          <span class="bg-gray-200 rounded-lg px-2 py-1">What if</span>
+          <span class="text-blue-600 ml-1">{{ post.title }}</span
           >?
           <span class="text-[13px] text-gray-500 font-medium">{{
             formatDate(post.createdAt)
@@ -25,9 +26,8 @@
           <div class="flex items-center gap-0.5">
           <button
             @click="resonate(post.id)"
-            class="hover:bg-gray-200 tooltip tooltip-bottom w-fit rounded-full transition-all"
+            class="hover:bg-gray-200 tooltip tooltip-bottom w-fit rounded-full hover:cursor-pointer transition-all"
             data-tip="Resonate"
-            style="padding: 0.4rem !important"
           >
             
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5" :class="resonates[post.id] ? 'text-red-500' : 'text-black'">
@@ -41,9 +41,9 @@
         <div class="flex items-center gap-1">
           <button
             @click="goChain(post)"
-            class="hover:bg-gray-200 tooltip tooltip-bottom w-fit rounded-full transition-all"
+            class="hover:bg-gray-200 tooltip tooltip-bottom w-fit rounded-full hover:cursor-pointer transition-all"
             data-tip="Chain"
-            style="padding: 0.4rem !important"
+            
           >
           <svg
               xmlns="http://www.w3.org/2000/svg"

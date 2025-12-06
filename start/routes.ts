@@ -11,6 +11,7 @@ import router from '@adonisjs/core/services/router'
 import { middleware } from './kernel.js'
 import AuthController from '#controllers/auth_controller'
 import PostsController from '#controllers/posts_controller'
+import ProfilesController from '#controllers/profiles_controller'
 
 // Auth
 router.group(() => {
@@ -34,5 +35,6 @@ router.group(() => {
     router.get('/get-all-post', [PostsController, 'showAllPost'])
     router.post('/resonate', [PostsController, 'resonate'])
     router.post('/create-chain', [PostsController, 'createChain'])
+    router.get('/get-username', [ProfilesController, 'getUserName'])
 }).prefix('/api').middleware(middleware.auth())
 

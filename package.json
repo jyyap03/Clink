@@ -64,13 +64,13 @@
     "@adonisjs/vite": "^4.0.0",
     "@adonisjs/websocket": "^1.0.12",
     "@inertiajs/vue3": "^2.2.11",
-    "@tailwindcss/vite": "^4.1.16",
+    "@tailwindcss/vite": "^4.1.17",
     "@vinejs/vine": "^3.0.1",
     "edge.js": "^6.2.1",
     "luxon": "^3.7.2",
     "mysql2": "^3.15.3",
     "reflect-metadata": "^0.2.2",
-    "tailwindcss": "^4.1.16",
+    "tailwindcss": "^4.1.17",
     "vue": "^3.5.22"
   },
   "hotHook": {

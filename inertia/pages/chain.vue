@@ -1,5 +1,4 @@
 <template>
-      <div class="flex flex-col min-h-screen bg-white px-4">
     <div class="flex-1 flex flex-col justify-center items-center w-full">
       <div class="w-full max-w-xl">
         <header class="">
@@ -32,9 +31,9 @@
           <div>
             <textarea
                 v-model="form.description"
-                class="w-full h-48 bg-gray-50 rounded-lg border border-gray-200 text-gray-700 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-black focus:border-black transition-all resize-none"
-                style="padding:0.8rem !important"
+                class="w-full h-48 p-3 bg-gray-50 rounded-lg border border-gray-200 text-gray-700 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-black focus:border-black transition-all resize-none"
                 placeholder="Add some context or details..."
+                autofocus
             ></textarea>
             <div v-if="form.errors.description" class="text-red-500">
                 *{{ form.errors.description }}
@@ -45,7 +44,7 @@
           <div class="flex justify-end items-center gap-5">
             <button
               type="submit"
-              class="w-[10vw] bg-black text-white font-medium rounded-md hover:bg-gray-800 hover:scale-103 active:scale-98 transition-all"
+              class="w-[10vw] bg-black text-white font-medium rounded-md hover:bg-gray-800 hover:scale-103 hover:cursor-pointer active:scale-98 transition-all"
             >
               Chain
             </button>
@@ -53,7 +52,6 @@
         </form>
       </div>
     </div>
-  </div>
 </template>
 
 <script setup>
