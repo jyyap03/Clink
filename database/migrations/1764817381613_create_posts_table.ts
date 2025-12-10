@@ -10,6 +10,7 @@ export default class extends BaseSchema {
       table.string('title').notNullable()
       table.text('description').notNullable()
       table.enum('type', ['root', 'branch', 'reclink']).notNullable()
+      table.enum('purpose', ['original', 'extend', 'twist', 'counter', 'explore', 'explain']).notNullable().defaultTo('original')
       table.integer('resonate_count').notNullable().defaultTo(0)
       table.integer('parent_id').notNullable().defaultTo(0)
       table.boolean('is_deleted').notNullable().defaultTo(0)

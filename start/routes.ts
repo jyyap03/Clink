@@ -12,6 +12,7 @@ import { middleware } from './kernel.js'
 import AuthController from '#controllers/auth_controller'
 import PostsController from '#controllers/posts_controller'
 import ProfilesController from '#controllers/profiles_controller'
+import HomeController from '#controllers/home_controller'
 
 // Auth
 router.group(() => {
@@ -23,9 +24,10 @@ router.group(() => {
 
 // Pages
 router.group(() => {
-    router.get('/', async ({ inertia }) => {return inertia.render('home')})
+    router.get('/', [HomeController, 'showHome'])
     router.get('/create-post', [PostsController, 'showCreatePost'])
     router.post('/logout', [AuthController, 'logout']).as('logout')
+    router.get('/create-chain', [PostsController, 'showCreateChain'])
     router.get('/chain', [PostsController, 'showChain'])
 }).middleware(middleware.auth())
 
@@ -37,5 +39,6 @@ router.group(() => {
     router.post('/create-chain', [PostsController, 'createChain'])
     router.get('/get-username', [ProfilesController, 'getUserName'])
     router.post('/delete-post', [PostsController, 'deletePost'])
+    router.post('/edit-post', [PostsController, 'editPost'])
 }).prefix('/api').middleware(middleware.auth())
 

@@ -1,25 +1,42 @@
 <template>
-  <!-- <header class="font-bold tracking-wide text-2xl">Dashboard</header> -->
+  <header class="font-bold text-xl pb-4 uppercase tracking-wide">Trending</header>
 
   <div>
-    <div v-if="posts.length > 0" class="flex flex-col gap-3">
+    <div v-if="posts.length > 0" class="columns-1 sm:columns-3 gap-3 pb-3">
       <div
         v-for="post in posts"
         :key="post.id"
-        class="bg-slate-50 border-2 border-gray-300 rounded-xl shadow-sm p-4 mx-auto w-full flex flex-col gap-3"
+        class="break-inside-avoid rounded-xl shadow-sm mx-auto w-full flex flex-col gap-3 mb-3 hover:scale-101 hover:shadow-indigo-200 hover:shadow-lg hover:cursor-pointer transition-all"
+        :class="postColors[post.id % postColors.length]"
+        @click="goChain(post)"
       >
-        <div class="flex justify-between">
-          <h3 class="flex-1 font-bold text-xl text-gray-900 wrap-anywhere leading-relaxed">
-            <span class="bg-gray-200 rounded-lg px-2 py-1">What if</span>
-            <span class="text-blue-600 mx-1">{{ post.title }}</span
-            >?
-            <span class="text-[13px] text-gray-500 font-medium">{{
-              formatDate(post.createdAt)
-            }}</span>
-          </h3>
+        <div class="flex justify-between items-center px-4 pt-4">
+          <div class="flex gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-10"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <div class="flex flex-col">
+              <div class="text-black font-semibold">
+                {{ post.username }}
+              </div>
+
+              <div class="text-gray-400 text-[11px]">
+                {{ postedPeriod(post.createdAt) }}
+              </div>
+            </div>
+          </div>
 
           <!-- More action icon -->
-          <div class="dropdown dropdown-end shrink-0">
+          <div class="dropdown dropdown-end shrink-0" @click.stop>
             <button
               tabindex="0"
               class="p-1 rounded-full hover:bg-gray-200 hover:cursor-pointer transition-all"
@@ -39,9 +56,13 @@
             </button>
             <ul
               tabindex="-1"
-              class="dropdown-content menu bg-gray-200 rounded-box z-1 w-52 p-2 shadow-sm"
+              class="dropdown-content menu bg-slate-200 rounded-box z-1 w-52 p-2 shadow-sm"
             >
-              <li class="group">
+              <li
+                v-if="post.userId === props.userId"
+                @click.stop="openEditModal(post.id, post.title, post.description)"
+                class="group"
+              >
                 <a
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -54,11 +75,12 @@
                     />
                     <path
                       d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z"
-                    /></svg>
-                    <span class="font-semibold group-hover:text-blue-600">Edit</span></a
+                    />
+                  </svg>
+                  <span class="font-semibold group-hover:text-blue-600">Edit</span></a
                 >
               </li>
-              <li @click="deletePost(post)" class="group">
+              <li v-if="post.userId === props.userId" @click.stop="deletePost(post)" class="group">
                 <a
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -75,18 +97,44 @@
                   <span class="font-semibold group-hover:text-red-500">Delete</span></a
                 >
               </li>
+              <li @click.stop="" class="group">
+                <a
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-4 group-hover:text-slate-700/80"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+
+                  <span class="font-semibold group-hover:text-slate-700">About</span></a
+                >
+              </li>
             </ul>
           </div>
         </div>
 
-        <p class="text-gray-700 px-2 py-1 leading-relaxed text-justify wrap-anywhere">
+        <div class="flex justify-between px-5">
+          <h3 class="flex-1 font-bold text-2xl text-slate-500 wrap-anywhere leading-relaxed">
+            <span class="">What if</span>
+            <span class="text-blue-600 mx-1">{{ post.title }}</span
+            >?
+          </h3>
+        </div>
+
+        <p class="text-gray-700 px-5 leading-relaxed text-justify wrap-anywhere">
           {{ post.description }}
         </p>
 
-        <div class="flex gap-8">
+        <div class="flex gap-4 px-4 pt-1 pb-4">
           <div class="flex items-center gap-0.5">
             <button
-              @click="resonate(post.id)"
+              @click.stop="resonate(post.id)"
               class="hover:bg-gray-200 md:tooltip md:tooltip-bottom w-auto p-1 rounded-full hover:cursor-pointer transition-all"
               data-tip="Resonate"
             >
@@ -105,9 +153,9 @@
             {{ post.resonateCount }}
           </div>
 
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-0.5">
             <button
-              @click="goChain(post)"
+              @click.stop="goCreateChain(post)"
               class="hover:bg-gray-200 md:tooltip md:tooltip-bottom w-auto p-1 rounded-full hover:cursor-pointer transition-all"
               data-tip="Chain"
               title="chain"
@@ -125,6 +173,7 @@
                 />
               </svg>
             </button>
+            {{ getBranchLength(post) }}
           </div>
         </div>
       </div>
@@ -133,21 +182,118 @@
     <div v-else class="text-center">
       <p class="text-md text-gray-500">Start sharing ideas today!</p>
     </div>
+
+    <!-- Edit Modal -->
+    <dialog
+      ref="editModal"
+      class="modal backdrop:bg-gray-900/40 backdrop:backdrop-blur-sm transition-all"
+    >
+      <div
+        class="modal-box bg-white rounded-2xl shadow-2xl p-0 w-full max-w-md overflow-hidden transform transition-all"
+      >
+        <div
+          class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Refine Concept</h3>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            class="size-4 text-gray-400"
+          >
+            <path
+              d="M5.433 13.917l1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z"
+            />
+            <path
+              d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z"
+            />
+          </svg>
+        </div>
+
+        <div class="p-10 flex flex-col items-center justify-center gap-5">
+          <div class="w-full relative group">
+            <div class="flex items-baseline justify-center gap-1">
+              <span class="text-2xl font-bold text-gray-300 select-none tracking-tight"
+                >What if</span
+              >
+
+              <input
+                type="text"
+                v-model="editPostTitle"
+                class="flex-1 min-w-[50px] bg-transparent text-center text-2xl font-bold text-blue-600 border-b-2 border-gray-200 focus:border-blue-500 outline-none px-1 py-1 transition-all placeholder-blue-200/50"
+                placeholder="idea..."
+              />
+
+              <span class="text-2xl font-bold text-gray-300 select-none">?</span>
+            </div>
+          </div>
+
+          <div class="w-full border-t border-dashed border-gray-200"></div>
+
+          <div class="w-full">
+            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 block"
+              >Context & Details</label
+            >
+            <textarea
+              v-model="editPostDescription"
+              class="w-full h-32 bg-gray-50 focus:bg-white border border-gray-200 focus:border-blue-400 rounded-lg p-3 text-sm text-gray-700 leading-relaxed outline-none resize-none transition-all placeholder-gray-400"
+              placeholder="Elaborate on this idea..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 flex gap-3">
+          <button
+            @click="closeEditModal"
+            class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-500 hover:bg-white hover:text-gray-700 hover:shadow-sm border border-transparent hover:border-gray-200 transition-all"
+          >
+            Cancel
+          </button>
+
+          <button
+            @click="editPost()"
+            class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 active:scale-95 transition-all flex justify-center items-center gap-2"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
+    </dialog>
   </div>
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, computed } from 'vue'
 import app_layout from '~/layout/app_layout.vue'
 import axios from 'axios'
 import { router } from '@inertiajs/vue3'
+import swal from 'sweetalert2'
 
 defineOptions({
   layout: app_layout,
 })
 
+const props = defineProps({
+  userId: Number,
+})
+
 const posts = ref([])
+const branch = ref([])
 const resonates = ref({})
+
+const editModal = ref(null)
+const editPostId = ref(0)
+const editPostTitle = ref('')
+const editPostDescription = ref('')
+
+const postColors = [
+  // 'bg-gray-900 border border-gray-700 !text-gray-100 shadow-lg shadow-gray-900/50',
+  'bg-gray-100/80 shadow-lg shadow-slate-200/50',
+]
 
 // let interval
 
@@ -162,7 +308,8 @@ onUnmounted(() => {
 
 async function getPost() {
   const res = await axios.get('/api/get-all-post')
-  posts.value = res.data
+  posts.value = res.data.filter((post) => post.type === 'root')
+  branch.value = res.data.filter((post) => post.type === 'branch')
 
   resonates.value = {}
   res.data.forEach((post) => {
@@ -172,16 +319,22 @@ async function getPost() {
 
 async function deletePost(post) {
   await axios.post('/api/delete-post', {
-    postId: post.id
+    postId: post.id,
   })
 
   await getPost()
 }
 
+function goCreateChain(post) {
+  router.get('/create-chain', {
+    postId: post.id,
+    postTitle: post.title,
+  })
+}
+
 function goChain(post) {
   router.get('/chain', {
     postId: post.id,
-    postTitle: post.title,
   })
 }
 
@@ -192,11 +345,72 @@ const formatDate = (date) =>
     timeStyle: 'short',
   })
 
+const postedPeriod = (date) => {
+  const now = new Date()
+  const diff = now - new Date(date)
+
+  const seconds = Math.floor(diff / 1000)
+  const minutes = Math.floor(seconds / 60)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+  const months = Math.floor(days / 30)
+  const years = Math.floor(days / 365)
+
+  if (seconds < 60) return 'Just now'
+  if (minutes < 60) return `${minutes} min ago`
+  if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`
+  if (days < 30) return `${days} day${days > 1 ? 's' : ''} ago`
+  if (months < 12) return `${months} month${months > 1 ? 's' : ''} ago`
+
+  return `${years} year${years > 1 ? 's' : ''} ago`
+}
+
 const resonate = async (postId) => {
   console.log(postId)
   const res = await axios.post('/api/resonate', { postId })
   resonates.value[postId] = res.data.isResonated
   getPost()
+}
+
+const getBranchLength = (post) => {
+  return branch.value.filter((p) => p.parentId === post.id).length
+}
+
+async function editPost() {
+  try {
+    await axios.post('/api/edit-post', {
+      id: editPostId.value,
+      title: editPostTitle.value,
+      description: editPostDescription.value,
+    })
+
+    swal.fire({
+      title: 'Updated Successfully',
+      icon: 'success',
+    })
+  } catch (error) {
+    console.log(error)
+    swal.fire({
+      title: 'Error',
+      text: error.response.data.message,
+      icon: 'error',
+    })
+  } finally {
+    closeEditModal()
+    getPost()
+  }
+}
+
+function openEditModal(id, title, description) {
+  editPostId.value = id
+  editPostTitle.value = title
+  editPostDescription.value = description
+
+  editModal.value?.showModal()
+}
+
+function closeEditModal() {
+  editModal.value?.close()
 }
 </script>
 

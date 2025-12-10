@@ -18,6 +18,9 @@ export default class Post extends BaseModel {
   declare type: 'root' | 'branch' | 'reclink'
 
   @column()
+  declare purpose: 'original' | 'extend' | 'twist' | 'counter' | 'explore' | 'explain'
+
+  @column()
   declare resonateCount: number
 
   @column()

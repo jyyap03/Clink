@@ -1,11 +1,11 @@
 <template>
   <div class="flex">
-    <aside class="w-56 bg-slate-100 shrink-0">
+    <aside v-if="!isMobile" class="w-56 bg-slate-50 shrink-0">
       <div class="flex flex-col justify-between h-full">
         <div class="flex flex-col justify-start items-start">
           <div class="p-4">
             <button
-              @click="goHome"
+              @click="goToPage('/')"
               class="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-violet-600 hover:cursor-pointer"
             >
               Clink
@@ -16,9 +16,9 @@
           <div class="w-full flex flex-col gap-3 p-2">
             <div class="">
               <button
-                @click="goHome"
-                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
-                :class="page.url === '/' ? 'bg-indigo-100' : ''"
+                @click="goToPage('/')"
+                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:cursor-pointer"
+                :class="page.url === '/' ? 'bg-indigo-100' : 'hover:bg-gray-200'"
               >
                 <span
                   ><svg
@@ -41,9 +41,9 @@
 
             <div class="">
               <button
-                @click="goCreatePost"
-                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
-                :class="page.url === '/create-post' ? 'bg-indigo-100' : ''"
+                @click="goToPage('/create-post')"
+                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:cursor-pointer"
+                :class="page.url === '/create-post' ? 'bg-indigo-100' : 'hover:bg-gray-200'"
               >
                 <span>
                   <svg
@@ -65,8 +65,8 @@
 
             <div class="">
               <button
-                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:bg-gray-200 hover:cursor-pointer"
-                :class="page.url === '/settings' ? 'bg-indigo-100' : ''"
+                class="w-full flex text-lg font-semibold items-center gap-2 px-2 py-1 rounded-full hover:cursor-pointer"
+                :class="page.url === '/settings' ? 'bg-indigo-100' : 'hover:bg-gray-200'"
               >
                 <span>
                   <svg
@@ -87,8 +87,9 @@
             </div>
           </div>
         </div>
-        <div class="p-2">
+        <div class="p-2 dropdown dropdown-top dropdown-center">
           <button
+            tabindex="0"
             class="w-full flex gap-2 px-2 py-1 text-lg font-semibold items-center rounded-full hover:bg-gray-200"
           >
             <svg
@@ -106,12 +107,40 @@
 
             <span class="truncate">{{ userName }}</span>
           </button>
+          <ul
+            tabindex="-1"
+            class="dropdown-content menu bg-slate-200 rounded-box z-1 w-52 p-2 shadow-sm"
+          >
+            <li @click="logout" class="group">
+              <a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-5 group-hover:text-red-600/80"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"
+                  />
+                </svg>
+
+                <span class="font-semibold group-hover:text-red-600">Logout</span></a
+              >
+            </li>
+          </ul>
         </div>
       </div>
     </aside>
 
-    <div class="flex-1 flex flex-col min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
-      <header
+    <div
+      class="flex-1 flex flex-col min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden"
+    >
+      <!-- <header
+        v-if="!isMobile"
         class="sticky top-0 z-50 flex items-center justify-between h-16 bg-slate-100 px-[0.8rem]"
       >
         <div v-if="page.url === '/'" class="flex gap-12 font-semibold m-3 mt-12">
@@ -119,36 +148,55 @@
           <div>Chain</div>
           <div>Connect</div>
         </div>
+      </header> -->
 
-        <div class="flex items-center gap-2">
-          <button
-            @click="logout"
-            class="inline-flex items-center justify-center w-10 h-10 mr-2 text-gray-500 rounded-full hover:bg-red-50 hover:text-red-500 hover:cursor-pointer transition-colors"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              class="size-6 rotate-180"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15"
-              />
-            </svg>
-          </button>
-        </div>
+      <header
+        v-if="isMobile"
+        class="fixed top-0 z-50 w-full flex items-center justify-between h-16 bg-slate-50 px-[0.8rem]"
+      >
+        <div class="p-4">
+        <button
+          @click="goToPage('/')"
+          class="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-violet-600 hover:cursor-pointer"
+        >
+          Clink
+        </button>
+      </div>
       </header>
 
-      <main class="flex-1 p-6 overflow-y-auto bg-slate-100 overflow-x-hidden">
+      <main class="flex-1 my-10 sm:my-0 p-4 overflow-y-auto bg-slate-50 overflow-x-hidden">
         <div class="mx-auto">
           <slot />
         </div>
       </main>
     </div>
+
+    <!-- Mobile bottom nav bar -->
+     <div v-if="isMobile" class="fixed bottom-0 w-full bg-slate-50">
+      <div class="flex justify-around">
+        <button @click="goToPage('/')" class="p-3" :class="page.url === '/' ? 'text-indigo-600' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+            <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" />
+            <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
+          </svg>
+        </button>
+
+        <button @click="goToPage('/create-post')" class="p-3" :class="page.url === '/create-post' ? 'text-indigo-600' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+            <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 9a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V15a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25V9Z" clip-rule="evenodd" />
+          </svg>
+
+        </button>
+
+        <button @click="" class="p-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
+</svg>
+
+        </button>
+      </div>
+      
+     </div>
   </div>
 </template>
 
@@ -185,12 +233,8 @@ function logout() {
   router.post('/logout')
 }
 
-function goHome() {
-  router.get('/')
-}
-
-function goCreatePost() {
-  router.get('/create-post')
+function goToPage(url) {
+  router.get(url)
 }
 
 async function getUserName() {
