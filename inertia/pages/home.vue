@@ -1,8 +1,9 @@
 <template>
-  <header class="font-bold text-xl pb-4 uppercase tracking-wide">Trending</header>
+  <div class="sm:h-screen sm:flex sm:flex-col sm:overflow-hidden">
+  <header class="font-bold text-xl px-2 py-3 tracking-wide">Trending</header>
 
-  <div>
-    <div v-if="posts.length > 0" class="columns-1 sm:columns-3 gap-3 pb-3">
+  <div class="sm:flex-1 sm:overflow-y-scroll sm:mb-3">
+    <div v-if="posts.length > 0" class="columns-1 sm:columns-2 gap-3 py-3 px-2 sm:mb-10">
       <div
         v-for="post in posts"
         :key="post.id"
@@ -120,9 +121,9 @@
         </div>
 
         <div class="flex justify-between px-5">
-          <h3 class="flex-1 font-bold text-2xl text-slate-500 wrap-anywhere leading-relaxed">
+          <h3 class="flex-1 font-bold text-lg text-slate-700 wrap-anywhere leading-relaxed">
             <span class="">What if</span>
-            <span class="text-blue-600 mx-1">{{ post.title }}</span
+            <span class=" ml-1">{{ post.title }}</span
             >?
           </h3>
         </div>
@@ -189,7 +190,7 @@
       class="modal backdrop:bg-gray-900/40 backdrop:backdrop-blur-sm transition-all"
     >
       <div
-        class="modal-box bg-white rounded-2xl shadow-2xl p-0 w-full max-w-md overflow-hidden transform transition-all"
+        class="modal-box bg-white rounded-2xl shadow-2xl p-0 w-full max-w-2xl overflow-hidden transform transition-all"
       >
         <div
           class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center"
@@ -213,7 +214,7 @@
         <div class="p-10 flex flex-col items-center justify-center gap-5">
           <div class="w-full relative group">
             <div class="flex items-baseline justify-center gap-1">
-              <span class="text-2xl font-bold text-gray-300 select-none tracking-tight"
+              <span class="text-2xl font-bold text-gray-500 select-none tracking-tight"
                 >What if</span
               >
 
@@ -236,7 +237,7 @@
             >
             <textarea
               v-model="editPostDescription"
-              class="w-full h-32 bg-gray-50 focus:bg-white border border-gray-200 focus:border-blue-400 rounded-lg p-3 text-sm text-gray-700 leading-relaxed outline-none resize-none transition-all placeholder-gray-400"
+              class="w-full h-32 sm:h-50 bg-gray-50 focus:bg-white border border-gray-200 focus:border-blue-400 rounded-lg p-3 text-sm text-gray-700 leading-relaxed outline-none resize-none transition-all placeholder-gray-400"
               placeholder="Elaborate on this idea..."
             ></textarea>
           </div>
@@ -263,6 +264,7 @@
         <button>close</button>
       </form>
     </dialog>
+  </div>
   </div>
 </template>
 

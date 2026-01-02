@@ -40,5 +40,6 @@ router.group(() => {
     router.get('/get-username', [ProfilesController, 'getUserName'])
     router.post('/delete-post', [PostsController, 'deletePost'])
     router.post('/edit-post', [PostsController, 'editPost'])
+    router.post('/comment-post', [PostsController, 'commentPost'])
 }).prefix('/api').middleware(middleware.auth())
 

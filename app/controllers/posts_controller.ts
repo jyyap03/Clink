@@ -1,5 +1,6 @@
 import Post from '#models/post'
 import Resonate from '#models/resonate'
+import Comment from '#models/comment'
 import { chainValidator, postValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -84,6 +85,18 @@ export default class PostsController {
 
       return { isResonated: false, resonateCount: resonateCount?.resonateCount }
     }
+  }
+
+  async commentPost({ request, auth } : HttpContext) {
+    const res = request.only(['post_id', 'comment_text', 'comment_type'])
+    const userId = auth.user!.id
+
+    await Comment.create({
+      content: res.comment_text,
+      type: res.comment_type,
+      userId: userId,
+      postId: res.post_id,
+    })
   }
 
   // Chain feature starts here
