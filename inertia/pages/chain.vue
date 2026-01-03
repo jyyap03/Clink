@@ -3,8 +3,8 @@
     <div class="relative sm:flex-1 sm:overflow-y-scroll">
 
       <div class="relative px-2 z-10 mb-5 group">
-        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
-          <div class="bg-slate-50/50 border-b border-gray-100 px-6 py-4 flex justify-between items-center">
+        <div class="bg-white border border-gray-300 rounded-2xl transition-all duration-300 overflow-hidden">
+          <div class="bg-slate-50/50 border-b border-gray-100 px-6 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3">
               <div class="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
                 {{ props.rootPost.username?.charAt(0).toUpperCase() || 'U' }}
@@ -15,7 +15,7 @@
             </div>
 
             <div class="dropdown dropdown-end shrink-0" @click.stop>
-              <button tabindex="0" class="p-2 text-gray-400 hover:text-gray-700 rounded-xl hover:bg-gray-100 transition-all">
+              <button tabindex="0" class="p-2 text-gray-400 hover:text-gray-700 rounded-full hover:bg-gray-100 transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
                   <path fill-rule="evenodd" d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z" clip-rule="evenodd" />
                 </svg>
@@ -27,7 +27,7 @@
             </div>
           </div>
 
-          <div class="p-6">
+          <div class="px-6 py-4">
             <h3 class="font-extrabold text-2xl text-gray-900 leading-tight mb-3">
               <span class="text-gray-400 font-medium">What if</span>
               <span class="text-blue-600 mx-1">{{ props.rootPost.title }}</span>?
@@ -37,12 +37,12 @@
             </p>
           </div>
 
-          <div class="px-6 py-4 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between">
+          <div class="px-6 py-3 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between">
             <div class="flex items-center gap-6">
               <button @click="resonate(props.rootPost.id)" 
                 class="flex items-center gap-2 text-gray-500 hover:text-red-500 transition-all active:scale-90 group/heart"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" :class="isResonated ? 'fill-red-500 stroke-red-500' : 'fill-none'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 transition-colors group-hover/heart:stroke-red-500">
+                <svg xmlns="http://www.w3.org/2000/svg" :class="isResonated ? 'fill-red-500 stroke-red-500' : 'fill-none'" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 transition-colors group-hover/heart:stroke-red-500">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                 </svg>
                 <span class="font-bold">{{ resonateCount }}</span>
@@ -98,7 +98,7 @@
       </div>
 
       <div class="px-2">
-      <div class="relative z-20 bg-white p-4 border border-gray-200 rounded-3xl shadow-xl">
+      <div class="relative z-20 bg-white p-4 border border-gray-200 rounded-3xl shadow-md">
         <div class="flex flex-col gap-4">
             <textarea
               v-model="commentText"
@@ -138,16 +138,25 @@
       </div>
       </div>
 
-      <div class="mt-12 space-y-6 px-2 mb-10">
-        <h4 class="text-sm font-black uppercase tracking-[0.2em] text-gray-400">Comments</h4>
+      <div class="mt-8 space-y-6 px-2 mb-10">
+        <h4 class="text-sm font-bold uppercase tracking-wider text-gray-400">Comments</h4>
         
         <div v-if="comments.length > 0" class="space-y-4">
           <div v-for="comment in comments" :key="comment.id" class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-gray-200 transition-all">
             <div class="flex items-center gap-2 mb-2">
                <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
-               <span class="text-xs font-bold text-gray-400">{{ comment.username }}</span>
+               <span class="text-xs font-bold text-gray-400 wrap-anywhere">{{ comment.username }}</span>
             </div>
-            <div class="text-gray-700 text-sm leading-relaxed">{{ comment.content }}</div>
+            <div class="text-gray-700 text-sm leading-relaxed wrap-anywhere">{{ comment.content }}</div>
+          </div>
+          <div class="flex items-center gap-4 mt-12 mb-6">
+            <div class="flex-1 border-t-2 border-dotted border-gray-200"></div>
+            
+            <span class="text-sm font-light tracking-wider text-gray-400 select-none">
+              End
+            </span>
+            
+            <div class="flex-1 border-t-2 border-dotted border-gray-200"></div>
           </div>
         </div>
         
