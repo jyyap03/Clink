@@ -41,5 +41,6 @@ router.group(() => {
     router.post('/delete-post', [PostsController, 'deletePost'])
     router.post('/edit-post', [PostsController, 'editPost'])
     router.post('/comment-post', [PostsController, 'commentPost'])
+    router.get('/get-comments', [PostsController, 'getComments'])
 }).prefix('/api').middleware(middleware.auth())
 

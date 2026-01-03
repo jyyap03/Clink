@@ -99,6 +99,21 @@ export default class PostsController {
     })
   }
 
+  async getComments({ request } : HttpContext) {
+    const res = request.only(['post_id'])
+
+    const comments = await Comment.query()
+    .select('comments.*', 'users.full_name as username')
+    .join('users', 'users.id', 'comments.user_id')
+    .where('postId', res.post_id)
+    .orderBy('created_at', 'desc')
+
+    return comments.map((comment) => ({
+      ...comment.serialize(),
+      username: comment.$extras.username,
+    }))
+  }
+
   // Chain feature starts here
   async showCreateChain({ inertia, request }: HttpContext) {
     const postId = Number(request.qs().postId)
@@ -133,11 +148,13 @@ export default class PostsController {
 
   async showChain({ inertia, request, response, auth }: HttpContext) {
     const { postId } = request.only(['postId'])
-    const root = await Post.query().where('id', postId).where('isDeleted', 0).first()
+    const root = await Post.query().select('posts.*', 'users.full_name as username').join('users', 'users.id', 'posts.user_id').where('posts.id', postId).where('posts.is_deleted', 0).first()
 
     if (!root) {
       return response.redirect('/')
     }
+
+    const rootWithUsername = {...root.serialize(), username: root.$extras.username}
 
     const branch = await Post.query().where('parentId', postId).where('isDeleted', 0)
 
@@ -146,6 +163,6 @@ export default class PostsController {
 
     const isResonated = !!resonate
 
-    return inertia.render('chain', { rootPost: root, branchPost: branch, resonate: isResonated })
+    return inertia.render('chain', { rootPost: rootWithUsername, branchPost: branch, resonate: isResonated })
   }
 }
