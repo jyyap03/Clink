@@ -142,13 +142,34 @@
         <h4 class="text-sm font-bold uppercase tracking-wider text-gray-400">Comments</h4>
         
         <div v-if="comments.length > 0" class="space-y-4">
-          <div v-for="comment in comments" :key="comment.id" class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-gray-200 transition-all">
+          <div>Agree</div>
+          <div v-for="comment in agreeComments" :key="comment.id" class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-gray-200 transition-all">
             <div class="flex items-center gap-2 mb-2">
                <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
                <span class="text-xs font-bold text-gray-400 wrap-anywhere">{{ comment.username }}</span>
             </div>
             <div class="text-gray-700 text-sm leading-relaxed wrap-anywhere">{{ comment.content }}</div>
           </div>
+
+          <div>Normal</div>
+          <div v-for="comment in normalComments" :key="comment.id" class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-gray-200 transition-all">
+            <div class="flex items-center gap-2 mb-2">
+               <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+               <span class="text-xs font-bold text-gray-400 wrap-anywhere">{{ comment.username }}</span>
+            </div>
+            <div class="text-gray-700 text-sm leading-relaxed wrap-anywhere">{{ comment.content }}</div>
+          </div>
+
+          <div>Challenge</div>
+          <div v-for="comment in challengeComments" :key="comment.id" class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-gray-200 transition-all">
+            <div class="flex items-center gap-2 mb-2">
+               <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+               <span class="text-xs font-bold text-gray-400 wrap-anywhere">{{ comment.username }}</span>
+            </div>
+            <div class="text-gray-700 text-sm leading-relaxed wrap-anywhere">{{ comment.content }}</div>
+          </div>
+
+
           <div class="flex items-center gap-4 mt-12 mb-6">
             <div class="flex-1 border-t-2 border-dotted border-gray-200"></div>
             
@@ -232,6 +253,9 @@ const editPostDescription = ref('')
 const commentText = ref('')
 const commentType = ref('Comment')
 const comments = ref({})
+const agreeComments = ref({})
+const normalComments = ref({})
+const challengeComments = ref({})
 
 defineOptions({
   layout: App_layout,
@@ -316,6 +340,17 @@ async function getComments() {
   console.log('comments: ', res.data)
 
   comments.value = res.data
+
+  // Filter types of comment
+  // Agree
+  agreeComments.value = comments.value.filter((comment) => comment.type === 'Agree')
+  console.log('agree', agreeComments)
+  // Challenge
+  challengeComments.value = comments.value.filter((comment) => comment.type === 'Challenge')
+  console.log('challenge', challengeComments)
+  // Normal
+  normalComments.value = comments.value.filter((comment) => comment.type === 'Comment')
+  console.log('normal', normalComments)
 }
 
 function openEditModal(id, title, description) {

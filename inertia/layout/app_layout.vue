@@ -140,7 +140,7 @@
 </svg>
 
 
-                <span class="font-semibold group-hover:text-blue-600">View Profile</span></a
+                <span @click="goToPage(`/profile/${userId}`)" class="font-semibold group-hover:text-blue-600">View Profile</span></a
               >
             </li>
           </ul>
@@ -229,6 +229,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import axios from 'axios'
 
 const userName = ref('')
+const userId = ref(0)
 
 const windowWidth = ref(window.innerWidth)
 
@@ -268,6 +269,9 @@ async function getUserName() {
     .map((name) => name.charAt(0).toUpperCase() + name.slice(1).toLowerCase())
     .join(' ')
   userName.value = capUserName
+
+  // User Id
+  userId.value = res.data.id
 }
 </script>
 

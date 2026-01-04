@@ -37,6 +37,14 @@ export default class PostsController {
     }))
   }
 
+  async getUserPost({ request } : HttpContext) {
+    const { userId } = request.only(['userId'])
+
+    const userPost = await Post.query().where('userId', userId).where('isDeleted', false).orderBy('createdAt', 'desc')
+
+    return userPost
+  }
+
   async deletePost({ auth, request }: HttpContext) {
     const userId = auth.user!.id
 

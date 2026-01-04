@@ -29,6 +29,7 @@ router.group(() => {
     router.post('/logout', [AuthController, 'logout']).as('logout')
     router.get('/create-chain', [PostsController, 'showCreateChain'])
     router.get('/chain', [PostsController, 'showChain'])
+    router.get('/profile/:id', [ProfilesController, 'showUserProfile'])
 }).middleware(middleware.auth())
 
 // API
@@ -42,5 +43,7 @@ router.group(() => {
     router.post('/edit-post', [PostsController, 'editPost'])
     router.post('/comment-post', [PostsController, 'commentPost'])
     router.get('/get-comments', [PostsController, 'getComments'])
+    router.get('/get-user-profile', [ProfilesController, 'getUserProfile'])
+    router.get('/get-user-post', [PostsController, 'getUserPost'])
 }).prefix('/api').middleware(middleware.auth())
 
