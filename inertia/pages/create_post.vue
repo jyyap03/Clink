@@ -1,8 +1,8 @@
 <template>
-    <div class="flex flex-col w-full px-7">
+    <div class="flex flex-col w-full pb-8 max-w-full sm:pr-8">
       <div class="w-full">
         <header class="">
-          <h1 class="font-bold text-xl py-5 tracking-wide">Post a new idea</h1>
+          <h1 class="font-bold text-xl py-3 tracking-wide">Post a new idea</h1>
         </header>
 
         <form @submit.prevent="createPost" class="flex flex-col gap-8">

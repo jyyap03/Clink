@@ -1,7 +1,7 @@
 <template>
-  <div class="flex">
+  <div class="min-h-screen overflow-x-hidden">
     <!-- Left Nav Bar -->
-    <aside v-if="!isMobile" class="w-60 bg-slate-50 shrink-0">
+    <aside v-if="!isMobile" class="fixed top-0 left-0 w-56 h-screen bg-gray-50 z-40 border-r border-gray-200/50">
       <div class="flex flex-col justify-between h-full">
         <div class="flex flex-col justify-start items-start">
           <div class="py-4 px-7">
@@ -149,7 +149,8 @@
     </aside>
 
     <div
-      class="flex-1 flex flex-col h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden sm:pr-60"
+      class="flex-1 flex flex-col min-h-screen min-w-0 bg-gray-50 font-sans text-slate-900"
+      :class="{ 'pl-60': !isMobile }"
     >
       <!-- <header
         v-if="!isMobile"
@@ -164,7 +165,7 @@
 
       <header
         v-if="isMobile"
-        class="fixed top-0 z-50 w-full flex items-center justify-between h-16 bg-slate-50 px-[0.8rem]"
+        class="fixed top-0 z-50 w-full flex items-center justify-between h-16 bg-gray-50 px-[0.8rem]"
       >
         <div class="p-4">
         <button
@@ -177,7 +178,7 @@
       </header>
 
       <!--Right Bar-->
-      <aside v-if="!isMobile" class="fixed right-0 top-0 h-screen w-60 bg-slate-50 shrink-0">
+      <!-- <aside v-if="!isMobile" class="fixed right-0 top-0 h-screen w-60 bg-gray-50 shrink-0">
         <div class="flex flex-col justify-between h-full">
         <div class="flex flex-col justify-start items-start">
           <div class="p-4 font-bold text-xl">
@@ -185,9 +186,9 @@
           </div>
         </div>
         </div>
-      </aside>
+      </aside> -->
 
-      <main class="flex-1 my-10 sm:my-0 p-2 bg-slate-50 sm:overflow-hidden">
+      <main class="flex-1 my-10 sm:my-0 p-2 bg-gray-50">
         <div class="mx-auto">
           <slot />
         </div>
@@ -195,7 +196,7 @@
     </div>
 
     <!-- Mobile bottom nav bar -->
-     <div v-if="isMobile" class="fixed bottom-0 w-full bg-slate-50">
+     <div v-if="isMobile" class="fixed bottom-0 w-full bg-gray-50">
       <div class="flex justify-around">
         <button @click="goToPage('/')" class="p-3" :class="page.url === '/' ? 'text-indigo-600' : ''">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">

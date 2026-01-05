@@ -1,12 +1,12 @@
 <template>
-  <div class="max-w-3xl mx-auto w-full py-8 sm:flex sm:overflow-hidden sm:h-screen">
-    <div class="relative sm:flex-1 sm:overflow-y-scroll">
-      <div class="relative px-2 z-10 mb-5 group">
+  <div class="max-w-full w-full pb-8 sm:pr-8">
+    <div class="relative">
+      <div class="relative z-10 mb-5 group">
         <div
-          class="bg-white border border-gray-300 rounded-2xl transition-all duration-300 overflow-hidden"
+          class="transition-all duration-300 overflow-hidden"
         >
           <div
-            class="bg-slate-50/50 border-b border-gray-100 px-6 py-2 flex justify-between items-center"
+            class="py-2 flex justify-between items-center"
           >
             <div class="flex items-center gap-3">
               <div
@@ -51,7 +51,7 @@
             </div>
           </div>
 
-          <div class="px-6 py-4">
+          <div class="py-4">
             <h3 class="font-bold text-lg sm:text-xl text-gray-900 leading-tight text-justify mb-2">
               <span class="text-gray-400 font-medium">What if</span>
               <span class="ml-1.5 mr-1">{{ props.rootPost.title }}</span
@@ -63,7 +63,7 @@
           </div>
 
           <div
-            class="px-6 py-3 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between"
+            class="py-3 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between"
           >
             <div class="flex items-center gap-6">
               <button
@@ -137,7 +137,7 @@
         </div>
       </div> -->
 
-      <div class="px-2">
+      <div class="">
         <div class="relative z-20 bg-white p-2 border border-gray-200 rounded-3xl shadow-md">
           <div class="flex flex-col gap-2">
             <textarea
@@ -216,7 +216,7 @@
         </div>
       </div>
 
-      <div class="mt-8 space-y-6 px-2">
+      <div class="mt-8 space-y-6">
         <div class="flex items-center justify-between mb-2">
           <h4 class="text-xs font-black uppercase tracking-[0.2em] text-gray-400">Comment</h4>
           <span

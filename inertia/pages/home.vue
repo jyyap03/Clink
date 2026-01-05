@@ -1,13 +1,13 @@
 <template>
-  <div class="sm:h-screen sm:flex sm:flex-col sm:overflow-hidden">
+  <div class="max-w-full w-full pb-8 sm:pr-8">
   <header class="font-bold text-xl px-2 py-3 tracking-wide">Trending</header>
 
-  <div class="sm:flex-1 sm:overflow-y-scroll sm:mb-3">
-    <div v-if="posts.length > 0" class="columns-1 sm:columns-2 gap-3 py-3 px-2 sm:mb-10">
+  <div class="sm:mb-3">
+    <div v-if="posts.length > 0" class="columns-1 sm:columns-3 gap-3 py-3 px-2 sm:mb-10">
       <div
         v-for="post in posts"
         :key="post.id"
-        class="break-inside-avoid rounded-xl shadow-sm mx-auto w-full flex flex-col gap-3 mb-3 hover:scale-101 hover:shadow-indigo-200 hover:shadow-lg hover:cursor-pointer transition-all"
+        class="break-inside-avoid rounded-xl shadow-sm mx-auto w-full flex flex-col gap-3 mb-3 hover:scale-101 hover:shadow-indigo-100 hover:shadow-md hover:cursor-pointer transition-all"
         :class="postColors[post.id % postColors.length]"
         @click="goChain(post)"
       >
@@ -121,14 +121,14 @@
         </div>
 
         <div class="flex justify-between px-5">
-          <h3 class="flex-1 font-bold text-lg text-slate-700 wrap-anywhere leading-relaxed">
+          <h3 class="flex-1 font-semibold text-lg text-black wrap-anywhere leading-relaxed">
             <span class="">What if</span>
             <span class=" ml-1">{{ post.title }}</span
             >?
           </h3>
         </div>
 
-        <p class="text-gray-700 px-5 leading-relaxed text-justify wrap-anywhere">
+        <p class="text-sm text-gray-700 px-5 leading-relaxed text-justify wrap-anywhere">
           {{ post.description }}
         </p>
 
@@ -154,7 +154,7 @@
             {{ post.resonateCount }}
           </div>
 
-          <div class="flex items-center gap-0.5">
+          <!-- <div class="flex items-center gap-0.5">
             <button
               @click.stop="goCreateChain(post)"
               class="hover:bg-gray-200 md:tooltip md:tooltip-bottom w-auto p-1 rounded-full hover:cursor-pointer transition-all"
@@ -175,7 +175,7 @@
               </svg>
             </button>
             {{ getBranchLength(post) }}
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -294,7 +294,7 @@ const editPostDescription = ref('')
 
 const postColors = [
   // 'bg-gray-900 border border-gray-700 !text-gray-100 shadow-lg shadow-gray-900/50',
-  'bg-gray-100/80 shadow-lg shadow-slate-200/50',
+  'bg-white shadow-lg shadow-slate-200/50',
 ]
 
 // let interval
