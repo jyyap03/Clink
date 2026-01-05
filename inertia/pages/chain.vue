@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-full w-full pb-8 sm:pr-8">
+  <div class="max-w-full w-full py-8 sm:pr-8">
     <div class="relative">
       <div class="relative z-10 mb-5 group">
         <div
@@ -41,11 +41,14 @@
                 tabindex="-1"
                 class="dropdown-content menu bg-white rounded-xl z-100 w-44 p-2 shadow-xl border border-gray-100"
               >
-                <li @click.stop="openEditModal">
+                <li v-if="props.rootPost.userId === props.userId" @click.stop="openEditModal">
                   <a class="flex items-center gap-2 py-2.5">Edit Post</a>
                 </li>
-                <li @click.stop="deletePost()">
+                <li v-if="props.rootPost.userId === props.userId" @click.stop="deletePost()">
                   <a class="flex items-center gap-2 py-2.5 text-red-600">Delete</a>
+                </li>
+                <li>
+                  <a class="flex items-center gap-2 py-2.5">Report</a>
                 </li>
               </ul>
             </div>
@@ -53,9 +56,9 @@
 
           <div class="py-4">
             <h3 class="font-bold text-lg sm:text-xl text-gray-900 leading-tight text-justify mb-2">
-              <span class="text-gray-400 font-medium">What if</span>
-              <span class="ml-1.5 mr-1">{{ props.rootPost.title }}</span
-              >?
+              <!-- <span class="text-gray-400 font-medium">What if</span> -->
+              <span class="">{{ props.rootPost.title }}</span
+              >
             </h3>
             <p class="text-gray-600 leading-relaxed text-justify text-sm sm:text-base">
               {{ props.rootPost.description }}
@@ -474,6 +477,7 @@ const props = defineProps({
   rootPost: Object,
   branchPost: Object,
   resonate: Boolean,
+  userId: Number,
 })
 
 const windowWidth = ref(window.innerWidth)

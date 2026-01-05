@@ -171,6 +171,6 @@ export default class PostsController {
 
     const isResonated = !!resonate
 
-    return inertia.render('chain', { rootPost: rootWithUsername, branchPost: branch, resonate: isResonated })
+    return inertia.render('chain', { rootPost: rootWithUsername, branchPost: branch, resonate: isResonated, userId: userId })
   }
 }

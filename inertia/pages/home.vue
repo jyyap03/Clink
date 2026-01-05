@@ -1,270 +1,101 @@
 <template>
-  <div class="max-w-full w-full pb-8 sm:pr-8">
-  <header class="font-bold text-xl px-2 py-3 tracking-wide">Trending</header>
+  <div class="max-w-full w-full py-4 sm:pr-8">
+    <header class="flex items-center justify-between">
+      <div class="mb-6">
+        <h1 class="font-bold text-2xl text-slate-900 tracking-tight">Trending</h1>
+        <p class="text-slate-500 text-sm font-medium mt-1">What the world is thinking about right now.</p>
+      </div>
+      </header>
 
-  <div class="sm:mb-3">
-    <div v-if="posts.length > 0" class="columns-1 sm:columns-3 gap-3 py-3 px-2 sm:mb-10">
-      <div
-        v-for="post in posts"
-        :key="post.id"
-        class="break-inside-avoid rounded-xl shadow-sm mx-auto w-full flex flex-col gap-3 mb-3 hover:scale-101 hover:shadow-indigo-100 hover:shadow-md hover:cursor-pointer transition-all"
-        :class="postColors[post.id % postColors.length]"
-        @click="goChain(post)"
-      >
-        <div class="flex justify-between items-center px-4 pt-4">
-          <div class="flex gap-2">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="size-10"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <div class="flex flex-col">
-              <div class="text-black font-semibold">
-                {{ post.username }}
+    <div class="sm:mb-3">
+      <div v-if="posts.length > 0" class="columns-1 md:columns-2 lg:columns-3 gap-2 space-y-2 sm:mb-10">
+        <div
+          v-for="post in posts"
+          :key="post.id"
+          class="break-inside-avoid relative group bg-white border border-slate-100 rounded-3xl p-6 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 hover:border-blue-100 transition-all duration-300 cursor-pointer"
+          @click="goChain(post)"
+        >
+          <div class="flex justify-between items-start mb-5">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-2xl bg-linear-to-br from-blue-500/70 to-indigo-600/70 flex items-center justify-center text-white text-sm font-black shadow-md shadow-blue-200">
+                {{ post.username?.charAt(0).toUpperCase() }}
               </div>
+              <div class="flex flex-col">
+                <span class="text-sm font-bold text-slate-900 leading-none mb-1">
+                  {{ post.username }}
+                </span>
+                <span class="text-[10px] tracking-widest text-slate-400">
+                  {{ postedPeriod(post.createdAt) }}
+                </span>
+              </div>
+            </div>
 
-              <div class="text-gray-400 text-[11px]">
-                {{ postedPeriod(post.createdAt) }}
-              </div>
+            <div class="dropdown dropdown-end" @click.stop>
+              <button tabindex="0" class="p-2 text-slate-300 hover:text-slate-600 rounded-xl hover:bg-slate-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
+                  <path fill-rule="evenodd" d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <ul tabindex="-1" class="dropdown-content menu bg-white rounded-2xl z-20 w-44 p-2 shadow-2xl border border-slate-50">
+                <li v-if="post.userId === props.userId" @click.stop="openEditModal(post.id, post.title, post.description)">
+                  <a class="text-slate-600 font-bold text-xs py-3">Edit Post</a>
+                </li>
+                <li v-if="post.userId === props.userId" @click.stop="deletePost(post)">
+                  <a class="text-red-500 font-bold text-xs py-3">Delete</a>
+                </li>
+                <li><a class="text-slate-600 font-bold text-xs py-3">Report</a></li>
+              </ul>
             </div>
           </div>
 
-          <!-- More action icon -->
-          <div class="dropdown dropdown-end shrink-0" @click.stop>
-            <button
-              tabindex="0"
-              class="p-1 rounded-full hover:bg-gray-200 hover:cursor-pointer transition-all"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-6"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-            </button>
-            <ul
-              tabindex="-1"
-              class="dropdown-content menu bg-slate-200 rounded-box z-1 w-52 p-2 shadow-sm"
-            >
-              <li
-                v-if="post.userId === props.userId"
-                @click.stop="openEditModal(post.id, post.title, post.description)"
-                class="group"
-              >
-                <a
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="size-4 group-hover:text-blue-600/80"
-                  >
-                    <path
-                      d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z"
-                    />
-                    <path
-                      d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z"
-                    />
-                  </svg>
-                  <span class="font-semibold group-hover:text-blue-600">Edit</span></a
-                >
-              </li>
-              <li v-if="post.userId === props.userId" @click.stop="deletePost(post)" class="group">
-                <a
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="size-4 group-hover:text-red-500/80"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                  <span class="font-semibold group-hover:text-red-500">Delete</span></a
-                >
-              </li>
-              <li @click.stop="" class="group">
-                <a
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="size-4 group-hover:text-slate-700/80"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
+          <div class="space-y-3">
+            <h3 class="font-semibold text-xl text-slate-900 leading-tight">
+              <!-- <span class="text-blue-500 italic">What if</span>  -->
+              {{ post.title }}
+            </h3>
 
-                  <span class="font-semibold group-hover:text-slate-700">About</span></a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="flex justify-between px-5">
-          <h3 class="flex-1 font-semibold text-lg text-black wrap-anywhere leading-relaxed">
-            <span class="">What if</span>
-            <span class=" ml-1">{{ post.title }}</span
-            >?
-          </h3>
-        </div>
-
-        <p class="text-sm text-gray-700 px-5 leading-relaxed text-justify wrap-anywhere">
-          {{ post.description }}
-        </p>
-
-        <div class="flex gap-4 px-4 pt-1 pb-4">
-          <div class="flex items-center gap-0.5">
-            <button
-              @click.stop="resonate(post.id)"
-              class="hover:bg-gray-200 md:tooltip md:tooltip-bottom w-auto p-1 rounded-full hover:cursor-pointer transition-all"
-              data-tip="Resonate"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-5"
-                :class="resonates[post.id] ? 'text-red-500' : 'text-black'"
-              >
-                <path
-                  d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"
-                />
-              </svg>
-            </button>
-            {{ post.resonateCount }}
+            <p class="text-black text-sm leading-relaxed text-justify line-clamp-4">
+              {{ post.description }}
+            </p>
           </div>
 
-          <!-- <div class="flex items-center gap-0.5">
-            <button
-              @click.stop="goCreateChain(post)"
-              class="hover:bg-gray-200 md:tooltip md:tooltip-bottom w-auto p-1 rounded-full hover:cursor-pointer transition-all"
-              data-tip="Chain"
-              title="chain"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-4.5"
+          <div class="mt-8 pt-4 border-t border-slate-50 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button 
+                @click.stop="resonate(post.id)"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all group/btn"
+                :class="resonates[post.id] ? 'bg-red-50 text-red-500' : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600'"
               >
-                <path
-                  fill-rule="evenodd"
-                  d="M19.902 4.098a3.75 3.75 0 0 0-5.304 0l-4.5 4.5a3.75 3.75 0 0 0 1.035 6.037.75.75 0 0 1-.646 1.353 5.25 5.25 0 0 1-1.449-8.45l4.5-4.5a5.25 5.25 0 1 1 7.424 7.424l-1.757 1.757a.75.75 0 1 1-1.06-1.06l1.757-1.757a3.75 3.75 0 0 0 0-5.304Zm-7.389 4.267a.75.75 0 0 1 1-.353 5.25 5.25 0 0 1 1.449 8.45l-4.5 4.5a5.25 5.25 0 1 1-7.424-7.424l1.757-1.757a.75.75 0 1 1 1.06 1.06l-1.757 1.757a3.75 3.75 0 1 0 5.304 5.304l4.5-4.5a3.75 3.75 0 0 0-1.035-6.037.75.75 0 0 1-.354-1Z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-            </button>
-            {{ getBranchLength(post) }}
-          </div> -->
+                <svg xmlns="http://www.w3.org/2000/svg" :fill="resonates[post.id] ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 transition-transform group-active/btn:scale-90">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                </svg>
+                <span class="text-xs font-black">{{ post.resonateCount }}</span>
+              </button>
+
+              <!-- <div class="flex items-center gap-1.5 text-slate-400 px-3 py-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                </svg>
+                <span class="text-xs font-black">{{ getBranchLength(post) }}</span>
+              </div> -->
+            </div>
+
+            <span class="text-[10px] font-black uppercase text-blue-600 group-hover:translate-x-1 transition-transform">
+              Explore →
+            </span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div v-else class="text-center">
-      <p class="text-md text-gray-500">Start sharing ideas today!</p>
-    </div>
-
-    <!-- Edit Modal -->
-    <dialog
-      ref="editModal"
-      class="modal backdrop:bg-gray-900/40 backdrop:backdrop-blur-sm transition-all"
-    >
-      <div
-        class="modal-box bg-white rounded-2xl shadow-2xl p-0 w-full max-w-2xl overflow-hidden transform transition-all"
-      >
-        <div
-          class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center"
-        >
-          <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Refine Concept</h3>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            class="size-4 text-gray-400"
-          >
-            <path
-              d="M5.433 13.917l1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z"
-            />
-            <path
-              d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z"
-            />
+      <div v-else class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-slate-100">
+        <div class="h-16 w-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8 text-slate-300">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
           </svg>
         </div>
-
-        <div class="p-10 flex flex-col items-center justify-center gap-5">
-          <div class="w-full relative group">
-            <div class="flex items-baseline justify-center gap-1">
-              <span class="text-2xl font-bold text-gray-500 select-none tracking-tight"
-                >What if</span
-              >
-
-              <input
-                type="text"
-                v-model="editPostTitle"
-                class="flex-1 min-w-[50px] bg-transparent text-center text-2xl font-bold text-blue-600 border-b-2 border-gray-200 focus:border-blue-500 outline-none px-1 py-1 transition-all placeholder-blue-200/50"
-                placeholder="idea..."
-              />
-
-              <span class="text-2xl font-bold text-gray-300 select-none">?</span>
-            </div>
-          </div>
-
-          <div class="w-full border-t border-dashed border-gray-200"></div>
-
-          <div class="w-full">
-            <label class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 block"
-              >Context & Details</label
-            >
-            <textarea
-              v-model="editPostDescription"
-              class="w-full h-32 sm:h-50 bg-gray-50 focus:bg-white border border-gray-200 focus:border-blue-400 rounded-lg p-3 text-sm text-gray-700 leading-relaxed outline-none resize-none transition-all placeholder-gray-400"
-              placeholder="Elaborate on this idea..."
-            ></textarea>
-          </div>
-        </div>
-
-        <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 flex gap-3">
-          <button
-            @click="closeEditModal"
-            class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold text-gray-500 hover:bg-white hover:text-gray-700 hover:shadow-sm border border-transparent hover:border-gray-200 transition-all"
-          >
-            Cancel
-          </button>
-
-          <button
-            @click="editPost()"
-            class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 active:scale-95 transition-all flex justify-center items-center gap-2"
-          >
-            Save Changes
-          </button>
-        </div>
+        <p class="text-slate-400 font-bold">Start sharing ideas today!</p>
       </div>
-
-      <form method="dialog" class="modal-backdrop">
-        <button>close</button>
-      </form>
-    </dialog>
-  </div>
+    </div>
   </div>
 </template>
 
