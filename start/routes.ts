@@ -43,7 +43,8 @@ router.group(() => {
     router.post('/edit-post', [PostsController, 'editPost'])
     router.post('/comment-post', [PostsController, 'commentPost'])
     router.get('/get-comments', [PostsController, 'getComments'])
-    router.get('/get-user-profile', [ProfilesController, 'getUserProfile'])
     router.get('/get-user-post', [PostsController, 'getUserPost'])
+    router.post('/connect-user', [ProfilesController, 'connectUser'])
+    router.get('/get-connection-status', [ProfilesController, 'getConnectionStatus'])
 }).prefix('/api').middleware(middleware.auth())
 

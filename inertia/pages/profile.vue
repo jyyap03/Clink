@@ -25,6 +25,19 @@
 
             <div class="flex gap-2">
               <button
+                v-if="user.id !== loggedInUser"
+                @click="connectWithUser"
+                class="flex items-center gap-2 px-3 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white rounded-full text-sm font-bold transition-all border border-white/20"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
+                  <path d="M5.25 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM2.25 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM18.75 7.5a.75.75 0 0 0-1.5 0v2.25H15a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0v-2.25H21a.75.75 0 0 0 0-1.5h-2.25V7.5Z" />
+                </svg>
+
+                <span>{{ connectionStatusLabel[currentStatus] }}</span>
+              </button>
+              
+              <button
+                v-if="user.id === loggedInUser"
                 class="flex items-center gap-2 p-3 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white rounded-full text-sm font-bold transition-all border border-white/20"
               >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
@@ -35,6 +48,7 @@
               </button>
 
               <button
+                v-if="user.id === loggedInUser"
                 class="flex items-center gap-2 p-3 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white rounded-full text-sm font-bold transition-all border border-white/20"
               >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
@@ -117,7 +131,7 @@
                 <span class="text-xs font-bold">{{ post.resonateCount }}</span>
               </div>
             </div>
-            <button class="text-[10px] font-black uppercase text-blue-600 group-hover:underline">
+            <button class="text-[10px] font-bold text-blue-600 group-hover:underline">
               View Idea →
             </button>
           </div>
@@ -142,8 +156,16 @@ import axios from 'axios'
 
 const posts = ref([])
 
+const currentStatus = ref('no_connection')
+const connectionStatusLabel = {
+  'pending': 'Pending request',
+  'accepted': 'Connected',
+  'no_connection': 'Connect',
+}
+
 const props = defineProps({
   user: Object,
+  loggedInUser: Number,
 })
 
 defineOptions({
@@ -152,6 +174,7 @@ defineOptions({
 
 onMounted(async () => {
   await getUserPost()
+  await getConnectionStatus()
 })
 
 async function getUserPost() {
@@ -167,6 +190,34 @@ async function getUserPost() {
 const totalResonance = computed(() => {
   return posts.value.reduce((total, post) => total + post.resonateCount, 0)
 })
+
+async function connectWithUser() {
+  try {
+    await axios.post('/api/connect-user', {
+    requesterId: props.loggedInUser,
+    receivedId: props.user.id,
+  })
+
+  await getConnectionStatus()
+
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+async function getConnectionStatus() {
+  const res = await axios.get('/api/get-connection-status', {
+    params: {
+      requesterId: props.loggedInUser,
+      receivedId: props.user.id,
+      currentStatus: currentStatus.value,
+    },
+  })
+
+  currentStatus.value = res.data
+
+  console.log(currentStatus.value)
+}
 
 function goChain(post) {
   router.get('/chain', {

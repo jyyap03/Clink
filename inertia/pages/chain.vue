@@ -8,7 +8,7 @@
           <div
             class="py-2 flex justify-between items-center"
           >
-            <div class="flex items-center gap-3">
+            <div @click="goToPage(`/profile/${props.rootPost.userId}`)" class="flex items-center gap-3 hover:cursor-pointer">
               <div
                 class="h-7 w-7 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold"
               >
@@ -141,7 +141,7 @@
       </div> -->
 
       <div class="">
-        <div class="relative z-20 bg-white p-2 border border-gray-200 rounded-3xl shadow-md">
+        <div class="relative z-20 bg-white p-2 border border-gray-200 rounded-3xl shadow-sm">
           <div class="flex flex-col gap-2">
             <textarea
               v-model="commentText"
@@ -230,108 +230,122 @@
         </div>
 
         <div
-          class="flex p-1 bg-gray-100/80 backdrop-blur-sm rounded-xl mb-8 border border-gray-200/50"
+          class="flex gap-1 p-1 bg-gray-100/80 backdrop-blur-sm rounded-xl mb-8 border border-gray-200/50"
         >
           <button
-            class="flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow-sm text-gray-800 transition-all active:scale-95"
+            @click="currentCommentType = 'All'"
+            class="flex-1 py-2 text-xs font-bold rounded-lg "
+            :class="currentCommentType === 'All' ? 'bg-white shadow-sm text-gray-800' : 'hover:text-gray-800 text-gray-500 transition-all'"
           >
             All
           </button>
           <button
-            class="flex-1 py-2 text-xs font-bold rounded-lg text-gray-500 hover:text-emerald-600 transition-all"
+            @click="currentCommentType = 'Agree'"
+            class="flex-1 py-2 text-xs font-bold rounded-lg"
+            :class="currentCommentType === 'Agree' ? 'bg-white shadow-sm text-emerald-600' : 'text-gray-500 hover:text-emerald-600 transition-all'"
           >
             Agree
           </button>
           <button
-            class="flex-1 py-2 text-xs font-bold rounded-lg text-gray-500 hover:text-blue-600 transition-all"
+            @click="currentCommentType = 'Normal'"
+            class="flex-1 py-2 text-xs font-bold rounded-lg"
+            :class="currentCommentType === 'Normal' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-500 hover:text-blue-600 transition-all'"
           >
             Normal
           </button>
           <button
-            class="flex-1 py-2 text-xs font-bold rounded-lg text-gray-500 hover:text-amber-600 transition-all"
+            @click="currentCommentType = 'Challenge'"
+            class="flex-1 py-2 text-xs font-bold rounded-lg"
+            :class="currentCommentType === 'Challenge' ? 'bg-white shadow-sm text-amber-600' : 'text-gray-500 hover:text-amber-600 transition-all'"
           >
             Challenge
           </button>
         </div>
 
         <div v-if="comments.length > 0" class="space-y-10">
-          <div v-if="agreeComments.length > 0" class="space-y-4">
-            <div class="flex items-center gap-2 opacity-60">
-              <span class="h-px flex-1 bg-emerald-100"></span>
-              <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest"
-                >Agree</span
-              >
-              <span class="h-px flex-1 bg-emerald-100"></span>
-            </div>
-            <div
-              v-for="comment in agreeComments"
-              :key="comment.id"
-              class="group bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-emerald-200 transition-all duration-300"
-            >
-              <div class="flex items-center gap-2 mb-2">
-                <div
-                  class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]"
-                ></div>
-                <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+          <div v-show="currentCommentType === 'All' || currentCommentType === 'Agree'">
+            <div v-if="agreeComments.length > 0" class="space-y-4">
+              <div class="flex items-center gap-2 opacity-60">
+                <span class="h-px flex-1 bg-emerald-100"></span>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest"
+                  >Agree</span
+                >
+                <span class="h-px flex-1 bg-emerald-100"></span>
               </div>
               <div
-                class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-emerald-50 ml-0.5"
+                v-for="comment in agreeComments"
+                :key="comment.id"
+                class="group bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-emerald-200 transition-all duration-300"
               >
-                {{ comment.content }}
+                <div class="flex items-center gap-2 mb-2">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]"
+                  ></div>
+                  <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+                </div>
+                <div
+                  class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-emerald-50 ml-0.5"
+                >
+                  {{ comment.content }}
+                </div>
               </div>
             </div>
           </div>
 
-          <div v-if="normalComments.length > 0" class="space-y-4">
-            <div class="flex items-center gap-2 opacity-60">
-              <span class="h-px flex-1 bg-blue-100"></span>
-              <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest"
-                >Normal</span
-              >
-              <span class="h-px flex-1 bg-blue-100"></span>
-            </div>
-            <div
-              v-for="comment in normalComments"
-              :key="comment.id"
-              class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-blue-200 transition-all duration-300"
-            >
-              <div class="flex items-center gap-2 mb-2">
-                <div
-                  class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]"
-                ></div>
-                <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+          <div v-show="currentCommentType === 'All' || currentCommentType === 'Normal'">
+            <div v-if="normalComments.length > 0" class="space-y-4">
+              <div class="flex items-center gap-2 opacity-60">
+                <span class="h-px flex-1 bg-blue-100"></span>
+                <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest"
+                  >Normal</span
+                >
+                <span class="h-px flex-1 bg-blue-100"></span>
               </div>
               <div
-                class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-blue-50 ml-0.5"
+                v-for="comment in normalComments"
+                :key="comment.id"
+                class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-blue-200 transition-all duration-300"
               >
-                {{ comment.content }}
+                <div class="flex items-center gap-2 mb-2">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.5)]"
+                  ></div>
+                  <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+                </div>
+                <div
+                  class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-blue-50 ml-0.5"
+                >
+                  {{ comment.content }}
+                </div>
               </div>
             </div>
           </div>
 
-          <div v-if="challengeComments.length > 0" class="space-y-4">
-            <div class="flex items-center gap-2 opacity-60">
-              <span class="h-px flex-1 bg-amber-100"></span>
-              <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest"
-                >Challenge</span
-              >
-              <span class="h-px flex-1 bg-amber-100"></span>
-            </div>
-            <div
-              v-for="comment in challengeComments"
-              :key="comment.id"
-              class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-amber-200 transition-all duration-300"
-            >
-              <div class="flex items-center gap-2 mb-2">
-                <div
-                  class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"
-                ></div>
-                <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+          <div v-show="currentCommentType === 'All' || currentCommentType === 'Challenge'">
+            <div v-if="challengeComments.length > 0" class="space-y-4">
+              <div class="flex items-center gap-2 opacity-60">
+                <span class="h-px flex-1 bg-amber-100"></span>
+                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-widest"
+                  >Challenge</span
+                >
+                <span class="h-px flex-1 bg-amber-100"></span>
               </div>
               <div
-                class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-amber-50 ml-0.5"
+                v-for="comment in challengeComments"
+                :key="comment.id"
+                class="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm hover:border-amber-200 transition-all duration-300"
               >
-                {{ comment.content }}
+                <div class="flex items-center gap-2 mb-2">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"
+                  ></div>
+                  <span class="text-xs font-bold text-gray-500">{{ comment.username }}</span>
+                </div>
+                <div
+                  class="text-gray-700 text-sm leading-relaxed wrap-anywhere pl-3.5 border-l border-amber-50 ml-0.5"
+                >
+                  {{ comment.content }}
+                </div>
               </div>
             </div>
           </div>
@@ -468,6 +482,7 @@ const comments = ref({})
 const agreeComments = ref({})
 const normalComments = ref({})
 const challengeComments = ref({})
+const currentCommentType = ref('All')
 
 defineOptions({
   layout: App_layout,
@@ -576,6 +591,15 @@ function openEditModal(id, title, description) {
 
 function closeEditModal() {
   editModal.value?.close()
+}
+
+function goToPage(url) {
+  // programmatically remove focus from the dropdown
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+
+  router.get(url)
 }
 </script>
 

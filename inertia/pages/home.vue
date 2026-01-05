@@ -3,7 +3,7 @@
     <header class="flex items-center justify-between">
       <div class="mb-6">
         <h1 class="font-bold text-2xl text-slate-900 tracking-tight">Trending</h1>
-        <p class="text-slate-500 text-sm font-medium mt-1">What the world is thinking about right now.</p>
+        <p class="text-slate-500 text-sm font-normal mt-1">What the world is thinking about right now.</p>
       </div>
       </header>
 
@@ -17,8 +17,9 @@
         >
           <div class="flex justify-between items-start mb-5">
             <div class="flex items-center gap-3">
-              <div class="h-10 w-10 rounded-2xl bg-linear-to-br from-blue-500/70 to-indigo-600/70 flex items-center justify-center text-white text-sm font-black shadow-md shadow-blue-200">
-                {{ post.username?.charAt(0).toUpperCase() }}
+              <div class="h-9 w-9 rounded-full flex items-center justify-center text-white text-sm font-black shadow-md"
+              :class="postColors[post.userId % postColors.length]">
+                <span class="drop-shadow-sm">{{ post.username?.charAt(0).toUpperCase() }}</span>
               </div>
               <div class="flex flex-col">
                 <span class="text-sm font-bold text-slate-900 leading-none mb-1">
@@ -31,7 +32,7 @@
             </div>
 
             <div class="dropdown dropdown-end" @click.stop>
-              <button tabindex="0" class="p-2 text-slate-300 hover:text-slate-600 rounded-xl hover:bg-slate-50 transition-colors">
+              <button tabindex="0" class="p-2 text-slate-300 hover:text-slate-600 rounded-full hover:bg-slate-50 transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
                   <path fill-rule="evenodd" d="M10.5 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm0 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z" clip-rule="evenodd" />
                 </svg>
@@ -49,7 +50,7 @@
           </div>
 
           <div class="space-y-3">
-            <h3 class="font-semibold text-xl text-slate-900 leading-tight">
+            <h3 class="font-semibold text-xl text-slate-900 leading-tight line-clamp-2">
               <!-- <span class="text-blue-500 italic">What if</span>  -->
               {{ post.title }}
             </h3>
@@ -69,7 +70,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" :fill="resonates[post.id] ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 transition-transform group-active/btn:scale-90">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                 </svg>
-                <span class="text-xs font-black">{{ post.resonateCount }}</span>
+                <span class="text-xs font-medium">{{ post.resonateCount }}</span>
               </button>
 
               <!-- <div class="flex items-center gap-1.5 text-slate-400 px-3 py-1.5">
@@ -80,7 +81,7 @@
               </div> -->
             </div>
 
-            <span class="text-[10px] font-black uppercase text-blue-600 group-hover:translate-x-1 transition-transform">
+            <span class="text-[10px] font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
               Explore →
             </span>
           </div>
@@ -124,8 +125,11 @@ const editPostTitle = ref('')
 const editPostDescription = ref('')
 
 const postColors = [
-  // 'bg-gray-900 border border-gray-700 !text-gray-100 shadow-lg shadow-gray-900/50',
-  'bg-white shadow-lg shadow-slate-200/50',
+  'bg-linear-to-br from-blue-400 to-indigo-400 shadow-blue-100',
+  'bg-linear-to-br from-rose-300 to-red-400 shadow-rose-100',
+  'bg-linear-to-br from-amber-300 to-orange-400 shadow-amber-100',
+  'bg-linear-to-br from-teal-300 to-emerald-400 shadow-teal-100',
+  'bg-linear-to-br from-violet-300 to-purple-400 shadow-violet-100',
 ]
 
 // let interval
