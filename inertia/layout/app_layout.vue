@@ -114,10 +114,12 @@
             </div> -->
           </div>
         </div>
-        <div class="py-2 px-4 dropdown dropdown-top dropdown-center">
+
+        <!--Profile Dropdown-->
+        <div v-if="isLoggedIn === true" class="py-2 px-4 dropdown dropdown-top dropdown-center">
           <button
             tabindex="0"
-            class="w-full flex gap-6 px-3 py-2 text-md font-normal items-center rounded-xl hover:bg-gray-200"
+            class="w-full flex gap-6 px-3 py-2 text-md font-normal items-center rounded-xl hover:bg-gray-200 focus:bg-gray-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -201,6 +203,15 @@
               >
             </li>
           </ul>
+        </div>
+
+        <div v-else class="flex items-start">
+          <button
+            @click="goToPage('/login')"
+            class="m-4 w-full hover:bg-gray-200 font-normal py-2 px-4 rounded-xl"
+          >
+            Login/Register
+          </button>
         </div>
       </div>
     </aside>
@@ -321,6 +332,8 @@ import axios from 'axios'
 const userName = ref('')
 const userId = ref(0)
 
+const isLoggedIn = ref(false)
+
 const windowWidth = ref(window.innerWidth)
 
 const isMobile = computed(() => {
@@ -358,6 +371,14 @@ function goToPage(url) {
 
 async function getUserName() {
   const res = await axios.get('/api/get-username')
+
+  if(!res.data) {
+    isLoggedIn.value = false
+    return
+  }
+
+  isLoggedIn.value = true
+
   const fullName = res.data.fullName
   const capUserName = fullName
     .split(' ')

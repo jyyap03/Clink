@@ -120,7 +120,18 @@
           </button>
         </form>
 
-        <div class="mt-8 text-center text-sm text-slate-600">
+        <div class="mt-8 flex items-center gap-4">
+          <div class="h-px flex-1 bg-slate-100"></div>
+          <Link 
+            href="/" 
+            class="text-[13px] font-normal tracking-wider text-slate-400 hover:text-gray-500 transition-colors cursor-pointer"
+          >
+            Continue as guest
+          </Link>
+          <div class="h-px flex-1 bg-slate-100"></div>
+        </div>
+        
+        <div class="mt-6 text-center text-sm text-slate-600">
           New to Clink?
           <Link
             href="/register"

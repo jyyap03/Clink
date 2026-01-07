@@ -23,11 +23,20 @@ export default class PostsController {
   }
 
   async showAllPost({ auth }: HttpContext) {
-    const userId = auth.user!.id
+    await auth.use('web').check()
+    const user = auth.use('web').user
 
     const posts = await Post.query().select('posts.*', 'users.full_name as username').join('users', 'users.id', 'posts.user_id').where('isDeleted', 0).orderBy('created_at', 'desc')
-    const resonates = await Resonate.query().where('user_id', userId)
 
+    if (!user) {
+      return posts.map((p) => ({
+        ...p.serialize(),
+        username: p.$extras.username,
+        isResonated: false,
+      }))
+    }
+
+    const resonates = await Resonate.query().where('user_id', user.id)
     const resonateSet = new Set(resonates.map((r) => r.postId))
 
     return posts.map((p) => ({
@@ -95,7 +104,7 @@ export default class PostsController {
     }
   }
 
-  async commentPost({ request, auth } : HttpContext) {
+  async commentPost({ request, response, auth } : HttpContext) {
     const res = request.only(['post_id', 'comment_text', 'comment_type'])
     const userId = auth.user!.id
 
@@ -105,6 +114,8 @@ export default class PostsController {
       userId: userId,
       postId: res.post_id,
     })
+
+    return response.redirect().toPath(`/chain?postId=${res.post_id}`)
   }
 
   async getComments({ request } : HttpContext) {
@@ -155,7 +166,11 @@ export default class PostsController {
   }
 
   async showChain({ inertia, request, response, auth }: HttpContext) {
+    await auth.use('web').check()
+    const user = auth.use('web').user
+
     const { postId } = request.only(['postId'])
+
     const root = await Post.query().select('posts.*', 'users.full_name as username').join('users', 'users.id', 'posts.user_id').where('posts.id', postId).where('posts.is_deleted', 0).first()
 
     if (!root) {
@@ -166,11 +181,20 @@ export default class PostsController {
 
     const branch = await Post.query().where('parentId', postId).where('isDeleted', 0)
 
-    const userId = auth.user!.id
-    const resonate = await Resonate.query().where('userId', userId).where('postId', root.id).first()
+    let isResonated = false
+    if (user) {
+      const resonate = await Resonate.query()
+                            .where('userId', user.id)
+                            .where('postId', root.id)
+                            .first()
+      isResonated = resonate ? true : false
+    }
 
-    const isResonated = !!resonate
-
-    return inertia.render('chain', { rootPost: rootWithUsername, branchPost: branch, resonate: isResonated, userId: userId })
+    return inertia.render('chain', { 
+      rootPost: rootWithUsername, 
+      branchPost: branch, 
+      resonate: isResonated, 
+      userId: user?.id || null
+    })
   }
 }

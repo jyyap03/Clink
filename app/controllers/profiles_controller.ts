@@ -4,12 +4,18 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 export default class ProfilesController {
     async getUserName({ auth } : HttpContext) {
-        return await User.query().where('id', auth.user!.id).select('id', 'fullName').first()
+        if(!auth.user) return null
+
+        return await User.query().where('id', auth.user.id).select('id', 'fullName').first()
     }
 
     async showUserProfile({ auth, params, inertia } : HttpContext) {
         const user = await User.findOrFail(params.id)
-        const loggedInUser = auth.user!.id
+
+        await auth.use('web').check()
+        const user2 = auth.use('web').user
+        const loggedInUser = user2?.id || null
+
         return inertia.render('profile', { user, loggedInUser })
     }
 

@@ -467,6 +467,8 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import axios from 'axios'
 import { router } from '@inertiajs/vue3'
 
+const isLoggedIn = ref(false)
+
 const isResonated = ref(false)
 const resonates = ref({})
 const resonateCount = ref(0)
@@ -510,6 +512,16 @@ onMounted(async () => {
   isResonated.value = props.resonate
   resonateCount.value = props.rootPost.resonateCount
   await getComments()
+
+  if(props.userId){
+    isLoggedIn.value = true
+  }
+  else
+  {
+    isLoggedIn.value = false
+  }
+
+  console.log('isLoggedIn:', isLoggedIn.value)
 })
 
 onUnmounted(() => {
@@ -524,6 +536,11 @@ const formatDate = (date) =>
   })
 
 const resonate = async (postId) => {
+  if(!isLoggedIn.value){
+    router.visit('/login')
+    return
+  }
+  
   const res = await axios.post('/api/resonate', { postId })
   resonates.value[postId] = res.data.isResonated
   isResonated.value = res.data.isResonated
@@ -549,13 +566,27 @@ async function editPost() {
 }
 
 async function commentPost() {
-  await axios.post('/api/comment-post', {
+  if(!isLoggedIn.value){
+    router.visit('/login')
+    return
+  }
+
+  router.post('/api/comment-post', {
     post_id: props.rootPost.id,
     comment_text: commentText.value,
     comment_type: commentType.value,
+  }, {
+    preserveScroll: true,
+    onSuccess: async () => {
+      commentText.value = ''
+      await getComments()
+    },
+    onError: (err) => {
+      console.log("Submission failed", err)
+    },
   })
-  commentText.value = ''
-  await getComments()
+
+  console.log('done')
 }
 
 async function getComments() {

@@ -203,7 +203,11 @@ const postedPeriod = (date) => {
 }
 
 const resonate = async (postId) => {
-  console.log(postId)
+  if(!props.userId){
+    router.visit('/login')
+    return
+  }
+
   const res = await axios.post('/api/resonate', { postId })
   resonates.value[postId] = res.data.isResonated
   getPost()

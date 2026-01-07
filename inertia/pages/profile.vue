@@ -25,7 +25,7 @@
 
             <div class="flex gap-2">
               <button
-                v-if="user.id !== loggedInUser"
+                v-if="user.id !== loggedInUser && isLoggedIn"
                 @click="connectWithUser"
                 class="flex items-center gap-2 px-3 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white rounded-full text-sm font-bold transition-all border border-white/20"
               >
@@ -154,6 +154,8 @@ import { usePage, router } from '@inertiajs/vue3'
 import App_layout from '~/layout/app_layout.vue'
 import axios from 'axios'
 
+const isLoggedIn = ref(false)
+
 const posts = ref([])
 
 const currentStatus = ref('no_connection')
@@ -175,6 +177,13 @@ defineOptions({
 onMounted(async () => {
   await getUserPost()
   await getConnectionStatus()
+
+  if(props.loggedInUser){
+    isLoggedIn.value = true
+  }
+  else{
+    isLoggedIn.value = false
+  }
 })
 
 async function getUserPost() {
